@@ -1,0 +1,50 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const dest=process.env.SHOTS||join(tmpdir(),'relic-lamplighter-review');await mkdir(dest,{recursive:true});
+const addr='http://127.0.0.1:8054';
+const server=spawn('python3',['-m','http.server','8054','--bind','127.0.0.1','--directory',fileURLToPath(new URL('../',import.meta.url))],{stdio:'ignore'});
+let browser;
+try{
+ for(let i=0;i<40;i++){try{if((await fetch(addr+'/')).ok)break}catch{}await new Promise(r=>setTimeout(r,100));}
+ browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});
+ const page=await browser.newPage({viewport:{width:1000,height:960},reducedMotion:'reduce'});
+ const err=[];page.on('pageerror',e=>err.push(e.message));
+ await page.addInitScript(()=>{
+  window.changes=[];addEventListener('change',e=>{if(e.target.localName==='fellowship-lamplighter-collar')changes.push(e.detail.value);});
+ });
+ assert.equal((await page.goto(addr+'/lamplighter-collar/')).status(),200);
+ const el=page.locator('fellowship-lamplighter-collar');await el.evaluate(e=>e.ready);
+ const control=el.getByRole('slider',{name:'Lantern light level'});
+ const value=()=>el.evaluate(e=>e.value);
+ assert.equal(await value(),38);
+ await control.press('Home');assert.equal(await value(),0);
+ const closed=await el.locator('.hole').getAttribute('d');
+ await control.press('End');assert.equal(await value(),100);
+ const open=await el.locator('.hole').getAttribute('d');assert.notEqual(closed,open);
+ await page.screenshot({path:join(dest,'lamp-open.png')});
+ const stage=await el.locator('.stage').boundingBox();
+ await page.mouse.move(stage.x+stage.width*.70,stage.y+stage.height*.36);
+ await page.mouse.down();await page.mouse.move(stage.x+stage.width*.68,stage.y+stage.height*.66,{steps:6});await page.mouse.up();
+ assert.ok(await value()>38&&await value()<85,'Actual collar drag changes the projected range');
+ assert.deepEqual((await page.evaluate(()=>window.changes)).slice(0,2),[0,100]);
+ assert.equal((await page.evaluate(()=>window.changes)).length,3);
+ await el.evaluate(e=>{const f=document.createElement('form');e.before(f);e.setAttribute('name','light');e.setAttribute('value','30');f.append(e);e.value=77;});
+ assert.equal(await page.locator('form').evaluate(f=>new FormData(f).get('light')),'77');
+ await page.locator('form').evaluate(f=>f.reset());assert.equal(await value(),30);
+ const phone=await browser.newPage({viewport:{width:320,height:650},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ await phone.goto(addr+'/lamplighter-collar/?embed=1');
+ const p=phone.locator('fellowship-lamplighter-collar');await p.evaluate(e=>e.ready);
+ const b=await p.locator('.stage').boundingBox();
+ await phone.touchscreen.tap(b.x+b.width*.69,b.y+b.height*.60);
+ assert.ok(await p.evaluate(e=>e.value)>38);
+ assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth),320);
+ assert.equal(await phone.locator('header').isVisible(),false);
+ await phone.screenshot({path:join(dest,'lamp-mobile.png')});
+ assert.deepEqual(err,[]);
+ console.log('Lamplighter: visible handle and opening iris, direct drag, exact range endpoints, form reset and mobile touch passed.');
+}finally{await browser?.close();server.kill();}
