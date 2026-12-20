@@ -25,7 +25,8 @@ jobs:
         run: |
           node tools/build.mjs --check
           node tools/docs.mjs --check
-          for name in wayfinder field-seal travel-loom; do node "making-of/$name/bundle.mjs" --check; done
+          for name in wayfinder field-seal travel-loom lamplighter-collar portage-pins scribes-folio; do node "making-of/$name/bundle.mjs" --check; done
+          git diff --exit-code -- wayfinder field-seal travel-loom lamplighter-collar portage-pins scribes-folio
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
       - run: npx --no-install playwright-core install --with-deps chromium
       - name: Check tactile gestures, commit, reverse, touch and reduced motion
@@ -34,7 +35,11 @@ jobs:
         run: |
           node tools/test-field-seal.mjs
           node tools/test-travel-loom.mjs
+          node tools/test-lamplighter-collar.mjs
+          node making-of/portage-pins/test.mjs
+          node making-of/scribes-folio/test.mjs
           node tools/test-survey-gallery.mjs
+          node tools/test-survey-gallery-next.mjs
       - uses: actions/upload-artifact@v7
         with:
           name: relickit-survey-room-review
