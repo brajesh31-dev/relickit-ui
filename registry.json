@@ -891,6 +891,66 @@
         }
       ],
       "docs": "Kiln Watch is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/kiln-watch/kiln-watch.js with a script tag (not a module), then use <fellowship-kiln-watch></fellowship-kiln-watch>. Set el.value from your program; add demo for a manual preview range. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "quillline",
+      "type": "registry:file",
+      "title": "RelicKit UI: Quillline",
+      "description": "A walnut writing desk with separate paper and quill layers. The quill follows focus, while the underlying textarea keeps literal multiline text. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-quillline>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "quillline/quillline.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/quillline.js"
+        }
+      ],
+      "docs": "Quillline is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/quillline/quillline.js with a script tag (not a module), then use <fellowship-quillline></fellowship-quillline>. Read el.value and listen for change. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "tally-stones",
+      "type": "registry:file",
+      "title": "RelicKit UI: Tally Stones",
+      "description": "Two engraved buttons move a brass pawl and five independently rendered stones along a walnut rail. One file of about 0.2 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-tally-stones>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "tally-stones/tally-stones.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/tally-stones.js"
+        }
+      ],
+      "docs": "Tally Stones is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/tally-stones/tally-stones.js with a script tag (not a module), then use <fellowship-tally-stones></fellowship-tally-stones>. Read el.value and listen for change. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "glasswright-mosaic",
+      "type": "registry:file",
+      "title": "RelicKit UI: Glasswright Mosaic",
+      "description": "Four leaded stained-glass panes change the reflected light on a separately modeled suspended witness shard. One file of about 0.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-glasswright-mosaic>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "glasswright-mosaic/glasswright-mosaic.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/glasswright-mosaic.js"
+        }
+      ],
+      "docs": "Glasswright Mosaic is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/glasswright-mosaic/glasswright-mosaic.js with a script tag (not a module), then use <fellowship-glasswright-mosaic></fellowship-glasswright-mosaic>. Read el.value and listen for change. More: https://brajesh31-dev.github.io/relickit-ui/"
     }
   ]
 }
