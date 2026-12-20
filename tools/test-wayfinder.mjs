@@ -68,6 +68,12 @@ try{
  assert.equal(await m.evaluate(el=>el.value),2);
  assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth),390);
  await mobile.screenshot({path:dir+'/wayfinder-mobile.png'});
+ await mobile.setViewportSize({width:320,height:650});
+ await mobile.goto(base+'/wayfinder/?embed=1');
+ await m.evaluate(el=>el.ready);
+ assert.equal(await mobile.locator('header').isVisible(),false);
+ assert.equal(await mobile.locator('footer').isVisible(),false);
+ assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth),320);
  assert.deepEqual(errors,[]);
  console.log('Keyboard detent, contact audio, pointer drag, cancel, reduced-motion, form, mobile tap, 390px no overflow passed.');
 } finally{await browser?.close();server.kill();}
