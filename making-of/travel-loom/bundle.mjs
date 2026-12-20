@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+const read=p=>readFile(new URL(p,import.meta.url));
+const png=async p=>{const b=await read(p+'.webp');assert.equal(b.toString('ascii',8,12),'WEBP');return 'data:image/webp;base64,'+b.toString('base64');};
+const [runtime,positions,loom,shuttles]=await Promise.all([read('runtime.js'),read('positions.json'),png('loom'),Promise.all([0,1,2].map(n=>png('shuttle-'+n)))]);
+const source=runtime.toString('utf8').replace('/* TRAVEL_LOOM_MEDIA */null',JSON.stringify({loom,shuttles,positions:JSON.parse(positions)}));
+assert.notEqual(source,runtime.toString('utf8'));
+const p=new URL('../../travel-loom/travel-loom.js',import.meta.url);
+if(process.argv.includes('--check'))assert.equal(await readFile(p,'utf8'),source);
+else await writeFile(p,source);
