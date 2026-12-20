@@ -875,5 +875,68 @@ const ITEMS = [
    "The optional demo sill slider is tactile and keyboard accessible.",
    "Reduced motion switches heat conditions without interpolation."
   ]
+ },
+ {
+  "id": "quillline",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Quillline",
+  "tag": "fellowship-quillline",
+  "sub": "Put a short field note on real ruled paper.",
+  "html": "<fellowship-quillline name=\"quillline\"></fellowship-quillline>",
+  "hint": "Tap the paper and write a note.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.7622222222222222,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-quillline></fellowship-quillline>. Read el.value and listen for change.",
+   "Use name to submit text in a form; maxlength controls the count.",
+   "Reduced motion preserves the same usable control."
+  ]
+ },
+ {
+  "id": "tally-stones",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Tally Stones",
+  "tag": "fellowship-tally-stones",
+  "sub": "Count from zero to five with a brass rail and stone counters.",
+  "html": "<fellowship-tally-stones name=\"tally-stones\" sound></fellowship-tally-stones>",
+  "hint": "Tap the visible + and − buttons, or use Tab and Enter.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.4157303370786517,
+  "width": 640,
+  "mb": "0.2",
+  "wire": [
+   "Use <fellowship-tally-stones></fellowship-tally-stones>. Read el.value and listen for change.",
+   "Use name to submit the current tally.",
+   "Reduced motion preserves the same usable control."
+  ]
+ },
+ {
+  "id": "glasswright-mosaic",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Glasswright Mosaic",
+  "tag": "fellowship-glasswright-mosaic",
+  "sub": "Choose a color through four pieces of cut glass.",
+  "html": "<fellowship-glasswright-mosaic name=\"glasswright-mosaic\"></fellowship-glasswright-mosaic>",
+  "hint": "Tap a colored pane, or use the radio arrow keys.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.5952380952380952,
+  "width": 640,
+  "mb": "0.4",
+  "wire": [
+   "Use <fellowship-glasswright-mosaic></fellowship-glasswright-mosaic>. Read el.value and listen for change.",
+   "Read token for the hex color; listen for change on deliberate selection.",
+   "Reduced motion preserves the same usable control."
+  ]
  }
 ];
