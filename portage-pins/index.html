@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portage Pins · RelicKit UI</title>
+<style>
+  @font-face{font-family:Cinzel;src:url(../fonts/cinzel.woff2)}
+  *{box-sizing:border-box}
+  body{margin:0;color:#e1c899;background:#101214;font:16px/1.55 Georgia,serif}
+  main{width:min(100%,780px);margin:auto;padding:clamp(20px,6vw,64px) 12px 28px}
+  header{text-align:center;margin-bottom:clamp(12px,3vw,28px)}
+  .series{font:13px Cinzel,Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#bfa16e}
+  h1{font:clamp(2.2rem,8vw,4.2rem)/1.08 Cinzel,Georgia,serif;margin:.28em 0 .15em}
+  p{margin:.34em 0}
+  form{display:grid;grid-template-columns:minmax(0, 1fr) auto;align-items:center;gap:12px 8px}
+  fellowship-portage-pins{grid-column:1/-1}
+  .readout{font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+  .tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:end}
+  .tools button{font:inherit;color:#e6cb91;background:#1b1a18;border:1px solid #756042;border-radius:3px;padding:.25rem .5rem;cursor:pointer}
+  .embed header,.embed .readout,.embed .tools{display:none}
+  .embed main{padding:0}
+</style>
+<main>
+  <header><span class="series">RelicKit · Cartographer’s table</span><h1>Portage Pins</h1><p>Put three crossings in traveling order.</p></header>
+  <form>
+    <fellowship-portage-pins name="route"></fellowship-portage-pins>
+    <div class="readout" aria-live="polite"></div>
+    <div class="tools"><button type="reset">Reset</button><button class="sound" type="button" aria-pressed="false">Sound off</button></div>
+  </form>
+</main>
+<script src="./portage-pins.js"></script>
+<script>
+  if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');
+  const pins=document.querySelector('fellowship-portage-pins'), form=document.querySelector('form'), readout=document.querySelector('.readout'), sound=document.querySelector('.sound');
+  const labels={alder:'Alder Cut',ford:'Glass Ford',ridge:'Kestrel Ridge'};
+  const display=()=>{readout.textContent=new FormData(form).get('route').split(',').map(id=>labels[id]).join(' → ');};
+  display();
+  pins.addEventListener('change',display);
+  form.addEventListener('reset',()=>queueMicrotask(display));
+  sound.addEventListener('click',()=>{
+    const on=pins.toggleAttribute('sound');sound.setAttribute('aria-pressed',String(on));sound.textContent=on?'Sound on':'Sound off';
+  });
+</script>
+</html>
