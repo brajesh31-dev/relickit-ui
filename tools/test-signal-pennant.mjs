@@ -1,0 +1,46 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {mkdir} from 'node:fs/promises';
+const shots=process.env.SHOTS||join(tmpdir(),'relic-signal-pennant');await mkdir(shots,{recursive:true});
+const base='http://127.0.0.1:8067';
+const server=spawn('python3',['-m','http.server','8067','--bind','127.0.0.1','--directory',fileURLToPath(new URL('../',import.meta.url))],{stdio:'ignore'});
+let browser;
+try{
+ for(let i=0;i<40;i++){try{if((await fetch(base+'/')).ok)break}catch{}await new Promise(r=>setTimeout(r,100));}
+ browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});
+ const page=await browser.newPage({viewport:{width:950,height:940}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{window.signalChanges=[];addEventListener('change',e=>{if(e.target.localName==='fellowship-signal-pennant')signalChanges.push(e.detail.value)});});
+ assert.equal((await page.goto(base+'/signal-pennant/')).status(),200);
+ const e=page.locator('fellowship-signal-pennant');await e.evaluate(x=>x.ready);
+ await e.evaluate(x=>{const f=document.createElement('form');f.style.cssText='display:grid;justify-items:center;width:min(640px,100%);margin:auto';x.before(f);x.setAttribute('name','signal');f.append(x);});
+ assert.equal(await e.evaluate(x=>x.getBoundingClientRect().width),640);
+ const stage=await e.locator('.stage').boundingBox(), mark=await e.locator('.hint-marker').boundingBox();
+ const x=mark.x+mark.width*.45,y=mark.y+mark.height*.45;
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y+stage.height*.12,{steps:4});await page.mouse.up();
+ assert.equal(await e.evaluate(x=>x.value),0);
+ assert.deepEqual(await page.evaluate(()=>signalChanges),[]);
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y+stage.height*.25,{steps:6});await page.mouse.up();
+ await page.waitForFunction(()=>document.querySelector('fellowship-signal-pennant').value===1);
+ assert.deepEqual(await page.evaluate(()=>signalChanges),[1]);
+ assert.equal(await page.locator('form').evaluate(f=>new FormData(f).get('signal')),'1');
+ await page.waitForTimeout(350);await page.screenshot({path:join(shots,'signal-pennant-raised.png')});
+ await e.getByRole('switch',{name:'Lower the signal pennant'}).press('Space');
+ await page.waitForFunction(()=>document.querySelector('fellowship-signal-pennant').value===0);
+ assert.deepEqual(await page.evaluate(()=>signalChanges),[1,0]);
+ const phone=await browser.newPage({viewport:{width:320,height:680},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ await phone.goto(base+'/signal-pennant/?embed=1');
+ const p=phone.locator('fellowship-signal-pennant');await p.evaluate(x=>x.ready);
+ const target=await p.locator('.hint-marker').boundingBox();
+ await phone.touchscreen.tap(target.x+target.width*.48,target.y+target.height*.45);
+ await phone.waitForFunction(()=>document.querySelector('fellowship-signal-pennant').value===1,null,{timeout:7000});
+ assert.equal(await p.evaluate(x=>x.value),1);
+ assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth),320);
+ await phone.screenshot({path:join(shots,'signal-pennant-320.png')});
+ assert.deepEqual(errors,[]);
+ console.log('Pennant: art pull, cancel, discrete state/event, form, keyboard and visible 320px tap verified.');
+}finally{await browser?.close();server.kill();}
