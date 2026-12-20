@@ -28,5 +28,31 @@ try{
   assert.ok(await card.getByRole('button',{name:'Copy install'}).count());
   assert.equal(await card.getByRole('link',{name:'Docs'}).getAttribute('href'),'../'+n+'/');
  }
- console.log('Gallery and registry agree; all three new self-contained controls load in full-width, independent cards.');
+ const seal=desktop.locator('#field-seal fellowship-field-seal');
+ await seal.scrollIntoViewIfNeeded();
+ assert.ok(await seal.evaluate(x=>x.getBoundingClientRect().width)>=610,'Field Seal should fill its gallery form');
+ const press=await seal.locator('.frame').boundingBox();
+ await desktop.mouse.click(press.x+press.width*.48,press.y+press.height*.52);
+ assert.equal(await seal.evaluate(x=>x.value),1,'The press itself is clickable, not a picture');
+ await seal.getByRole('button',{name:'Lift paper to remove seal'}).click();
+ assert.equal(await seal.evaluate(x=>x.value),0);
+ const loom=desktop.locator('#travel-loom fellowship-travel-loom');
+ await loom.scrollIntoViewIfNeeded();
+ assert.ok(await loom.evaluate(x=>x.getBoundingClientRect().width)>=610,'Travel Loom should fill its gallery form');
+ const [first,second]=await loom.locator('label.sw').all();
+ for(const [i,row] of [first,second].entries()){
+  const hit=await row.boundingBox();
+  await desktop.mouse.click(hit.x+hit.width*.46,hit.y+hit.height*.50);
+  assert.equal(await loom.evaluate(x=>x.value),i===0?1:3,'A loom row, not just a small shuttle, responds');
+ }
+ const mobile=await browser.newPage({viewport:{width:390,height:840},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ await mobile.goto(base+'/gallery/');
+ const l=mobile.locator('#travel-loom fellowship-travel-loom');
+ await l.scrollIntoViewIfNeeded();
+ await l.evaluate(async e=>{await customElements.whenDefined(e.localName);await e.ready;});
+ const b=await l.locator('label.sw').nth(2).boundingBox();
+ await mobile.touchscreen.tap(b.x+b.width*.48,b.y+b.height*.50);
+ assert.equal(await l.evaluate(x=>x.value),4,'A mobile row tap weaves Madder');
+ assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth),390);
+ console.log('Gallery cards are full-width; direct clicks on the press and fabric rows, undo, and mobile row taps all work.');
 }finally{await browser?.close();server?.kill();}
