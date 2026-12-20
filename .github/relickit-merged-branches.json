@@ -1,0 +1,63 @@
+[
+  {
+    "branch": "fix-survey-room-interactions",
+    "sha": "40d8da2d909c5b6ddbb9bc266337017620cd96f7",
+    "pr": 3
+  },
+  {
+    "branch": "full-relickit-download",
+    "sha": "ec28e5c1c9584f14041a7417ccfb8aec0451bcb4",
+    "pr": 10
+  },
+  {
+    "branch": "prototype-field-seal",
+    "sha": "b5145e16669175d0b76579f24177aaa1709e22f7",
+    "pr": 2
+  },
+  {
+    "branch": "prototype-lamplighter",
+    "sha": "5061c2eb223f4a0c43c285deaca8a00be5428252",
+    "pr": 4,
+    "replacement": 5
+  },
+  {
+    "branch": "prototype-wayfinder",
+    "sha": "c0352e385373d5f48fbd24fd5857f1ea91f9ae7d",
+    "pr": 1
+  },
+  {
+    "branch": "relickit-download-preview-links",
+    "sha": "1f51823bdbc22595e92767749575d94796721bab",
+    "pr": 11
+  },
+  {
+    "branch": "relickit-release-handoff",
+    "sha": "df57a39701738faf9f20b083e223e48844010232",
+    "pr": 12
+  },
+  {
+    "branch": "survey-room-batch-final",
+    "sha": "018f911f3fb42a1850823e3262df8e3d4c0648d8",
+    "pr": 8
+  },
+  {
+    "branch": "survey-room-batch-four",
+    "sha": "55fd8fa928ebf1d66f617469cc95168aca19e7a7",
+    "pr": 7
+  },
+  {
+    "branch": "survey-room-batch-three",
+    "sha": "ea498b8f35b998dc728a855522585f69a9431ea6",
+    "pr": 6
+  },
+  {
+    "branch": "survey-room-batch-two",
+    "sha": "e35373b9957c1617517679632708a1753a581160",
+    "pr": 5
+  },
+  {
+    "branch": "survey-room-choreography",
+    "sha": "5eddc7daa39f8406bd78167133751921f0b59680",
+    "pr": 9
+  }
+]
