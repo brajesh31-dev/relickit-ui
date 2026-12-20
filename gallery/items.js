@@ -642,7 +642,7 @@ const ITEMS = [
   "tag": "fellowship-field-seal",
   "sub": "Pull the press lever to leave a seal on the paper.",
   "html": "<fellowship-field-seal name=\"field-seal\" sound></fellowship-field-seal>",
-  "hint": "Pull the brass lever down, or press it once. Lift the page tab to undo.",
+  "hint": "Click the press or drag the marked handle. Lift the page tab to undo.",
   "prop": "value",
   "words": "status",
   "buttons": [],
@@ -664,7 +664,7 @@ const ITEMS = [
   "tag": "fellowship-travel-loom",
   "sub": "Choose independent threads on a walnut loom.",
   "html": "<fellowship-travel-loom name=\"travel-loom\" sound></fellowship-travel-loom>",
-  "hint": "Tap a colored shuttle, or Tab and press Space.",
+  "hint": "Tap a labeled thread row, or Tab and press Space.",
   "prop": "value",
   "words": "status",
   "buttons": [],
@@ -676,6 +676,72 @@ const ITEMS = [
    "Each shuttle has a separate native checkbox. A selected strand remains after the shuttle returns empty.",
    "Change fires once at contact; reversing before contact cancels the earlier selection.",
    "The form value combines the selected threads as a bitmask."
+  ]
+ },
+ {
+  "id": "lamplighter-collar",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Lamplighter’s Collar",
+  "tag": "fellowship-lamplighter-collar",
+  "sub": "Turn the collar to set the aperture and the light.",
+  "html": "<fellowship-lamplighter-collar name=\"lamplighter-collar\" sound></fellowship-lamplighter-collar>",
+  "hint": "Drag the marked bronze handle or tap around the collar.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.789,
+  "width": 640,
+  "mb": "0.2",
+  "wire": [
+   "Use <fellowship-lamplighter-collar></fellowship-lamplighter-collar>. Read el.value for light percent and listen for input or change.",
+   "Native range keyboard support. Home and End go to 0 and 100.",
+   "Drag either way; the light spreads as the aperture opens. Escape cancels a pending drag.",
+   "With name, the current percent is included in the form."
+  ]
+ },
+ {
+  "id": "portage-pins",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Portage Pins",
+  "tag": "fellowship-portage-pins",
+  "sub": "Drag brass survey pins to reorder three stops.",
+  "html": "<fellowship-portage-pins name=\"portage-pins\" sound></fellowship-portage-pins>",
+  "hint": "Drag a brass pin onto another tile, or tap a source and then a destination.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.603,
+  "width": 640,
+  "mb": "0.2",
+  "wire": [
+   "Use <fellowship-portage-pins></fellowship-portage-pins>. Read el.value for the ordered IDs and listen for change after a reorder.",
+   "Direct mouse and touch drag; two taps also reorder.",
+   "Space lifts a pin, arrows choose where it lands, and Escape cancels.",
+   "A committed reorder emits one change and updates the form."
+  ]
+ },
+ {
+  "id": "scribes-folio",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Scribe’s Folio",
+  "tag": "fellowship-scribes-folio",
+  "sub": "Lift a colored thumb tab to unfold the corresponding note.",
+  "html": "<fellowship-scribes-folio name=\"scribes-folio\"></fellowship-scribes-folio>",
+  "hint": "Tap a colored tab, or use Tab and Enter. Fold back closes the leaf.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.758,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-scribes-folio></fellowship-scribes-folio>. Read el.value or el.lastChapter and listen for change.",
+   "Each visible chapter tab is a native button.",
+   "Press the same tab or Escape to close; the last chapter is remembered.",
+   "The reveal finishes before the note is presented. Reduced motion jumps to the shown leaf."
   ]
  }
 ];
