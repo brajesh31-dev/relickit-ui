@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillline · RelicKit UI</title>
+<style>
+ @font-face{font-family:Pin;src:url(../fonts/cinzel.woff2)}
+ *{box-sizing:border-box}
+ body{margin:0;min-width:260px;color:#e1c899;background:#0f1113;font-family:Georgia,serif}
+ main{max-width:780px;margin:auto;padding:clamp(20px,5vw,55px) 16px 28px}
+ header,footer{text-align:center}
+ h1{font:clamp(2rem,8vw,4rem)/1.05 Pin,Georgia,serif;margin:.31em 0 .08em}
+ p{margin:.3em auto;line-height:1.6}
+ .suptitle{font:14px Pin,Georgia,serif;letter-spacing:.34em;text-transform:uppercase;color:#bc9f70}
+ button{background:transparent;color:#d0b98c;font:14px Georgia,serif;border:1px solid #6d5b3b;border-radius:2px;padding:.55em .8em;cursor:pointer}
+ footer{margin-top:1rem}
+ .embed header,.embed footer{display:none}
+ .embed main{padding:0}
+</style>
+<main>
+<header><span class="suptitle">RelicKit · Dispatch desk</span><h1>Quillline</h1><p>Write on the paper and watch the quill answer.</p></header>
+<fellowship-quillline></fellowship-quillline>
+</main>
+<script src="./quillline.js"></script>
+<script>
+ if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');
+</script>
+</html>
