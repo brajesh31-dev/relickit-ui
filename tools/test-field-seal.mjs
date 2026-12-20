@@ -1,0 +1,51 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const dir=process.env.SHOTS||join(tmpdir(),'relickit-field-seal-test');await mkdir(dir,{recursive:true});
+const url='http://127.0.0.1:8046';
+const server=spawn('python3',['-m','http.server','8046','--bind','127.0.0.1','--directory',fileURLToPath(new URL('../',import.meta.url))],{stdio:'ignore'});
+let browser;
+try{
+ for(let i=0;i<40;i++){try{if((await fetch(url+'/')).ok)break}catch{}await new Promise(r=>setTimeout(r,100));}
+ browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});
+ const page=await browser.newPage({viewport:{width:940,height:950}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{
+  window.fieldEvents=[];
+  for(const type of ['seal','revoke','change'])addEventListener(type,e=>{if(e.target.localName==='fellowship-field-seal')window.fieldEvents.push([type,e.detail.value]);});
+ });
+ assert.equal((await page.goto(url+'/field-seal/')).status(),200,await page.title());
+ const el=page.locator('fellowship-field-seal');await el.evaluate(x=>x.ready);
+ const lever=el.getByRole('button',{name:'Pull press lever'});
+ assert.equal(await el.evaluate(x=>x.value),0);
+ const box=await lever.boundingBox(), x=box.x+box.width/2,y=box.y+box.height/2;
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y+22,{steps:4});await page.mouse.up();
+ assert.equal(await el.evaluate(x=>x.value),0);assert.deepEqual(await page.evaluate(()=>window.fieldEvents),[]);
+ await lever.press('Enter');
+ assert.equal(await el.evaluate(x=>x.value),0,'wait for physical contact');
+ await page.waitForFunction(()=>document.querySelector('fellowship-field-seal').value===1);
+ assert.deepEqual(await page.evaluate(()=>window.fieldEvents),[['seal',1],['change',1]]);
+ await page.waitForFunction(()=>document.querySelector('fellowship-field-seal').shadowRoot.querySelector('.lever').style.transform.match(/rotate\(0(?:\.0+)?deg\)/));
+ await page.screenshot({path:join(dir,'field-seal-desktop.png')});
+ await el.getByRole('button',{name:'Lift paper to remove seal'}).click();
+ assert.equal(await el.evaluate(x=>x.value),0);
+ assert.deepEqual(await page.evaluate(()=>window.fieldEvents),[['seal',1],['change',1],['revoke',0],['change',0]]);
+ await el.evaluate(e=>{const f=document.createElement('form');e.before(f);e.name='mark';e.setAttribute('name','mark');f.append(e);e.value=1;});
+ assert.equal(await page.locator('form').evaluate(f=>new FormData(f).get('mark')),'1');
+ await page.locator('form').evaluate(f=>f.reset());
+ assert.equal(await el.evaluate(x=>x.value),0);
+ const phone=await browser.newPage({viewport:{width:320,height:650},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ await phone.goto(url+'/field-seal/?embed=1');
+ const p=phone.locator('fellowship-field-seal');await p.evaluate(e=>e.ready);
+ await p.getByRole('button',{name:'Pull press lever'}).tap();
+ assert.equal(await p.evaluate(e=>e.value),1);
+ assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth),320);
+ assert.equal(await phone.locator('header').isVisible(),false);
+ await phone.screenshot({path:join(dir,'field-seal-mobile.png')});
+ assert.deepEqual(errors,[]);
+ console.log('Field Seal: early release, delayed contact, single event, paper-tab undo, form, phone, offline and reduced-motion tests passed.');
+} finally{await browser?.close();server.kill();}
