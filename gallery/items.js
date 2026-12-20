@@ -743,5 +743,71 @@ const ITEMS = [
    "Press the same tab or Escape to close; the last chapter is remembered.",
    "The reveal finishes before the note is presented. Reduced motion jumps to the shown leaf."
   ]
+ },
+ {
+  "id": "archivists-index",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Archivist’s Index",
+  "tag": "fellowship-archivists-index",
+  "sub": "Find a field note and guide the brass reading frame.",
+  "html": "<fellowship-archivists-index name=\"archivists-index\"></fellowship-archivists-index>",
+  "hint": "Type in the visible search slot, then click a matching slip. Down enters the list.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.72,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-archivists-index></fellowship-archivists-index>. Read el.value and listen for change; filtering does not select a note.",
+   "The native search slot filters five local fictional notes without a network request.",
+   "Use Down, Up and Escape to navigate entries. Enter selects a single search match.",
+   "A name attribute enables form submission."
+  ]
+ },
+ {
+  "id": "market-balance",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Market Balance",
+  "tag": "fellowship-market-balance",
+  "sub": "Calibrate a two-pan allocation by dragging the bronze thumb.",
+  "html": "<fellowship-market-balance name=\"market-balance\" sound></fellowship-market-balance>",
+  "hint": "Drag the visible brass thumb or tap its rail. The arrow keys also work.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.512,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-market-balance></fellowship-market-balance>. Read el.value or handle change with detail.left and detail.right.",
+   "Touch and drag the visible native range. The two amounts always total 100.",
+   "Cancel a drag with Escape or move away before release. Form submission stores the committed left value.",
+   "A sound attribute optionally plays a brief stop cue."
+  ]
+ },
+ {
+  "id": "courier-inlay",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Courier’s Inlay",
+  "tag": "fellowship-courier-inlay",
+  "sub": "Press a copper pad to copy the route text.",
+  "html": "<fellowship-courier-inlay name=\"courier-inlay\"></fellowship-courier-inlay>",
+  "hint": "Press the copper pad. If clipboard access is blocked, select and copy the text manually.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.549,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-courier-inlay copy-text=\"FEN-7K\"></fellowship-courier-inlay>. Listen for copy-success.",
+   "The content can be set through copy-text. Only a deliberate user gesture writes to the clipboard.",
+   "A denied clipboard leaves a selectable code instead of showing success.",
+   "The pad is a native button and reduced motion still shows the proper stamped state."
+  ]
  }
 ];
