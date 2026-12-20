@@ -1,0 +1,143 @@
+name: Verify and release full RelicKit UI
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/relickit-release.yml'
+      - 'tools/relickit-*'
+  push:
+    branches: [main]
+    paths: ['.github/relickit-release.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: relickit-full-release-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  TAG: v1.0.0
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Build and inspect replacement audio and all packages
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          mkdir -p "$RUNNER_TEMP/sound"
+          curl -fsSL --retry 2 https://codeload.github.com/Calinou/kenney-ui-audio/zip/8c3d81b9159d058c444f89d12d518276b0b09345 -o "$RUNNER_TEMP/kenney.zip"
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/festvox/flite/v2.2/COPYING -o "$RUNNER_TEMP/sound/FLITE-LICENSE.txt"
+          echo "d31bceaf2823d56a8c9400f7bde3b17140e739e991eb4f203bdcf9827754ab59  $RUNNER_TEMP/sound/FLITE-LICENSE.txt" | sha256sum -c
+          python tools/relickit-audio.py . "$RUNNER_TEMP/kenney.zip" "$RUNNER_TEMP/sound"
+          node tools/relickit-pack.mjs . "$RUNNER_TEMP/sound" "$RUNNER_TEMP/full" "${TAG#v}"
+          git diff --exit-code
+      - name: Verify 42 downloaded demos and decoded audio
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.66.1
+          npx --no-install playwright-core install --with-deps chromium
+          node tools/relickit-release-browser.mjs "$RUNNER_TEMP/full"
+      - name: Hash the tested source and packages
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/full"
+          find "relickit-ui-$TAG" -type f -print | LC_ALL=C sort | zip -q -X "relickit-ui-$TAG.zip" -@
+          sha256sum *.tgz *.zip pack-manifest.json > SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: full-relickit-v1.0.0
+          path: |
+            ${{ runner.temp }}/full/*.tgz
+            ${{ runner.temp }}/full/*.zip
+            ${{ runner.temp }}/full/pack-manifest.json
+            ${{ runner.temp }}/full/SHA256SUMS
+          if-no-files-found: error
+  github-release:
+    if: github.repository == 'brajesh31-dev/relickit-ui' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@brajesh31-dev'
+      - name: Require one marker file on the exact verified main
+        run: |
+          set -euo pipefail
+          name='.github/relickit-release.json'
+          sha="$(jq -er 'select(.scope=="all-42-replacement-audio" and .version=="1.0.0").verified_ref' "$name")"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD^)" = "$sha"
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = "$name"
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh api -X GET "repos/$GITHUB_REPOSITORY/actions/runs" -f "head_sha=$sha" -F per_page=50 | jq -e '([.workflow_runs[] | select(.head_branch=="main" and .conclusion=="success") | .name] | unique) as $n | all(["Verify the RelicKit survey room","Verify RelicKit Wayfinder","Deploy RelicKit UI"][]; . as $name | ($n|index($name))!=null)'
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >"$RUNNER_TEMP/tag-found" 2>"$RUNNER_TEMP/tag-error"; then
+            echo 'Tag already exists. Inspect it rather than retrying this workflow.'; exit 1
+          else
+            grep -q '(HTTP 404)' "$RUNNER_TEMP/tag-error"
+          fi
+      - uses: actions/download-artifact@v7
+        with:
+          name: full-relickit-v1.0.0
+          path: ${{ runner.temp }}/full
+      - name: Publish only the tested, clean tagged source snapshot
+        run: |
+          set -euo pipefail
+          full="$RUNNER_TEMP/full"
+          cd "$full"
+          sha256sum -c SHA256SUMS
+          unzip -q "relickit-ui-$TAG.zip"
+          cd "relickit-ui-$TAG"
+          git init -q --initial-branch=main
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r path; do
+            git add -- "$path"
+            git commit -q -m "Export verified RelicKit source: $path"
+            test "$(git diff-tree --root --no-commit-id -r --name-only HEAD | wc -l)" = 1
+          done < <(find . -path ./.git -prune -o -type f -print | LC_ALL=C sort)
+          git tag -a "$TAG" -m "Verified replacement-audio download edition from $GITHUB_SHA"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git push origin "refs/tags/$TAG:refs/tags/$TAG"
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$TAG" >"$full/automatic.zip"
+          python - "$full/automatic.zip" "$full/relickit-ui-$TAG.zip" <<'PY'
+          import sys, zipfile
+          def members(p):
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  ns=[x for x in z.namelist() if not x.endswith('/')]
+                  assert len(ns)==len(set(ns))
+                  return {n.split('/',1)[1]:z.read(n) for n in ns}
+          a,b=(members(x) for x in sys.argv[1:])
+          assert a==b and len(a)>400
+          print(len(a),'exact files in both public and tested ZIPs')
+          PY
+      - name: Attach verified artifacts to the GitHub release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/full"
+          gh release create "$TAG" ./*.tgz "./relickit-ui-$TAG.zip" ./pack-manifest.json ./SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "RelicKit UI $TAG" --notes 'All 42 props, individual installs and one umbrella. The downloadable edition preserves the artwork and interaction code, with redistributed CC0 effects, newly synthesized effects and voices, and font notices. The existing live gallery is unchanged. See SOUND-CREDITS.md in the archive and SHA256SUMS here. npm approval is separate.'
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets|length')" = 46
+      - name: Publish and verify GitHub Packages, not public npm
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: node tools/relickit-github-packages.mjs "$RUNNER_TEMP/full"
