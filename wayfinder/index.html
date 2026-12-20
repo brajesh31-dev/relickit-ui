@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfinder · RelicKit UI</title>
+<style>
+ @font-face{font-family:Pin;src:url(../fonts/cinzel.woff2)}
+ *{box-sizing:border-box}
+ body{margin:0;min-width:260px;color:#e1c899;background:#0f1113;font-family:Georgia,serif}
+ main{max-width:850px;margin:auto;padding:clamp(20px,5vw,65px) 16px 26px}
+ header{text-align:center}
+ h1{font:clamp(2rem,8vw,4.2rem)/1.03 Pin,Georgia,serif;margin:.31em 0 .08em}
+ p{margin:.3em auto;line-height:1.6}
+ .suptitle{font:14px Pin,Georgia,serif;letter-spacing:.38em;text-transform:uppercase;color:#bc9f70}
+ .sound{background:transparent;color:#d0b98c;font:14px Georgia,serif;border:1px solid #6d5b3b;border-radius:2px;padding:.55em .8em;cursor:pointer}
+ footer{text-align:center;margin-top:.9em}
+</style>
+<main>
+<header><span class="suptitle">RelicKit · Survey room</span><h1>Wayfinder</h1><p>A bronze needle sets the next passage.</p></header>
+<fellowship-wayfinder></fellowship-wayfinder>
+<footer><button class="sound" type="button" aria-pressed="false">Sound off</button></footer>
+</main>
+<script src="./wayfinder.js"></script>
+<script>
+ const button=document.querySelector('.sound'), control=document.querySelector('fellowship-wayfinder');
+ button.addEventListener('click',()=>{const on=control.toggleAttribute('sound');button.setAttribute('aria-pressed',on);button.textContent=on?'Sound on':'Sound off'});
+</script>
+</html>
