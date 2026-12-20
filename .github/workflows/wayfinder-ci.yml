@@ -1,0 +1,39 @@
+name: Verify RelicKit Wayfinder
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: relickit-wayfinder-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Reject drift in original and prototype builds
+        run: |
+          node tools/build.mjs --check
+          node tools/docs.mjs --check
+          node making-of/wayfinder/bundle.mjs --check
+      - run: npm install --no-audit --no-fund --no-save --ignore-scripts playwright-core@1.66.1
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - name: Verify the physical interaction in Chromium
+        env:
+          SHOTS: ${{ runner.temp }}/wayfinder-shots
+        run: node tools/test-wayfinder.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wayfinder-prototype-review
+          path: ${{ runner.temp }}/wayfinder-shots/wayfinder-*.png
+          if-no-files-found: error
