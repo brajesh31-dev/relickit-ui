@@ -4,7 +4,7 @@ const GROUPS = [
  {
   "kit": "scene",
   "title": "Scenes",
-  "line": "Five set pieces, each a single control."
+  "line": "Painted and modeled set pieces, each with a real control."
  },
  {
   "kit": "encounter",
@@ -610,6 +610,72 @@ const ITEMS = [
    "Use <fellowship-rally></fellowship-rally>. Read el.value (1 shields up, 0 at rest) and listen for rally, or for change. It works in a form with a name.",
    "The value is a number: 1 shields up, 0 at rest. Set el.value or the value attribute to change it without a sound.",
    "Keys. Space or Enter works it. Its button has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "wayfinder",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Wayfinder",
+  "tag": "fellowship-wayfinder",
+  "sub": "Turn a bronze needle to select the next passage.",
+  "html": "<fellowship-wayfinder name=\"wayfinder\" sound></fellowship-wayfinder>",
+  "hint": "Tap a seal, drag the needle, or use arrow keys.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.728,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-wayfinder></fellowship-wayfinder>. Read el.value for the committed route index and listen for change.",
+   "Keyboard arrows select routes; Home and End go to the ends. Escape cancels before the detent.",
+   "Commit happens at contact, then the survey trace reaches its enamel seal.",
+   "Use a name attribute for form submission."
+  ]
+ },
+ {
+  "id": "field-seal",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Field Seal",
+  "tag": "fellowship-field-seal",
+  "sub": "Pull the press lever to leave a seal on the paper.",
+  "html": "<fellowship-field-seal name=\"field-seal\" sound></fellowship-field-seal>",
+  "hint": "Pull the brass lever down, or press it once. Lift the page tab to undo.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.845,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-field-seal></fellowship-field-seal>. Read el.value and listen for seal, revoke or change.",
+   "A short drag or Escape cancels before physical contact.",
+   "After contact the ram lifts and the wax impression stays in place until the paper tab is activated.",
+   "Enter or Space works the lever and paper tab. Use a name to include the review state in a form."
+  ]
+ },
+ {
+  "id": "travel-loom",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Travel Loom",
+  "tag": "fellowship-travel-loom",
+  "sub": "Choose independent threads on a walnut loom.",
+  "html": "<fellowship-travel-loom name=\"travel-loom\" sound></fellowship-travel-loom>",
+  "hint": "Tap a colored shuttle, or Tab and press Space.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.737,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-travel-loom></fellowship-travel-loom>. Read el.value; Juniper=1, Woad=2, Madder=4. Listen for change at the selvage.",
+   "Each shuttle has a separate native checkbox. A selected strand remains after the shuttle returns empty.",
+   "Change fires once at contact; reversing before contact cancels the earlier selection.",
+   "The form value combines the selected threads as a bitmask."
   ]
  }
 ];
