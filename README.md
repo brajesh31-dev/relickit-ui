@@ -1,6 +1,6 @@
 # RelicKit UI
 
-Twenty-seven ordinary UI controls, each built as a prop from a fantasy film. The notifications switch is a brass bell with a felt damper. The volume slider is a sluice gate. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one lays down an offering and says a line. Under every prop is a real control, so they work with a keyboard.
+Thirty ordinary UI controls, each built as a prop from a fantasy film. The notifications switch is a brass bell with a felt damper. The volume slider is a sluice gate. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one lays down an offering and says a line. Under every prop is a real control, so they work with a keyboard.
 
 Each one is a single file that defines a custom element, with its artwork and sound inside it, so there is nothing else to fetch. No dependencies, no build step for you. The code is MIT licensed. See [sound credits](SOUND-CREDITS.md) for the embedded audio.
 
@@ -10,11 +10,11 @@ By [Brajesh Kumar](https://github.com/brajesh31-dev) · [@brajesh31-dev on GitHu
 
 This is an unofficial study inspired by fantasy films. It is not affiliated with or endorsed by any film, studio, author or estate.
 
-## The twenty-seven
+## The thirty
 
 ### Scenes
 
-Five set pieces, each a single control.
+Five original set pieces and three new, separately modeled survey-room instruments.
 
 | | element | what it is |
 |---|---|---|
@@ -23,6 +23,11 @@ Five set pieces, each a single control.
 | [Ring](ring/) | `<fellowship-ring>` | A loader from 0 to 100. A gold ring floats over its shadow with a line of lettering cut into each wall. Fire travels round it and the letters it has passed stay lit, along the inside for the first half and the outside for the second. The percentage is read in the middle. |
 | [Moon Gate](gate/) | `<fellowship-gate>` | A hold-to-confirm button. Two leaves of dark stone stand in a carved arch between two silver trees. Hold the star and seven runes on the arch light one by one; keep holding until the last and the leaves part on a moonlit valley. A press closes it. |
 | [Round Door](door/) | `<fellowship-door>` | A two-state switch. A round green door with a brass knob rolls from one end of an oak board to the other, under a roof of turf and flowers. On, it uncovers a leaded window with the hearth lit behind it; off, it covers the window and uncovers a silver moon. |
+| [Wayfinder](wayfinder/) | `<fellowship-wayfinder>` | Turn a brass survey needle; the new route lights only after its detent. |
+| [Field Seal](field-seal/) | `<fellowship-field-seal>` | Pull down a real-looking press to leave a reversible review mark. |
+| [Travel Loom](travel-loom/) | `<fellowship-travel-loom>` | Select individual threads and watch a separate shuttle set each strand. |
+
+The [survey-room prototypes](making-of/) use original Blender geometry and local synthesized contact cues. Their media do not contain the original gallery’s sound clips.
 
 ### Encounters
 
@@ -77,7 +82,7 @@ python3 -m http.server 8000     # from this folder
 # open http://localhost:8000/
 ```
 
-That opens the gallery with all twenty-seven live. Each folder also has its own demo page. Turn the sound on.
+That opens the gallery with all thirty live. Each folder also has its own demo page. Turn the sound on.
 
 ## Use one
 
@@ -134,7 +139,7 @@ Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/
 ## Working on this repo
 
 - `src/` is the source, one folder per kit: `hardware` (the mechanisms), `wonders` (the encounters), `oaths` (the Council), `eye`, `ring` and `doors` (the Moon Gate and the Round Door). `art/`, `sound/` and `fonts/` hold what gets stamped in. `node tools/build.mjs` writes every control file and the skill's copy of the core. `node tools/build.mjs --check` exits 1 if any file is out of date.
-- `tools/spec.mjs` says what each control is. `node tools/docs.mjs` writes every folder's `README.md` and `index.html`, `gallery/items.js`, `registry.json` and `llms.txt` from it, so edit the spec and not those files.
+- `tools/spec.mjs` says what each control is. `node tools/docs.mjs` writes the original folders’ `README.md` and `index.html`, `gallery/items.js`, `registry.json` and `llms.txt` from it. The three custom prototype pages maintain their own guides and bundle commands.
 - `node tools/test.mjs http://localhost:8000/` drives every control with real touch and key events at phone width, checks values, events, form data, reset, sideways scroll and reduced motion, and exits 1 on a failure. It needs Chrome or Chromium (`CHROME=...` if it is somewhere unusual).
 - `node tools/shot.mjs URL OUT` saves a full-page screenshot.
 
@@ -145,7 +150,7 @@ Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/
 - **The prop is the control.** There is no theme, slot or colour option, and the words are English.
 - **They demonstrate; they do not do.** Send sends nothing, Lock locks nothing, Archive moves no files. Each fires an event and the work is yours. The Playhead plays its own tune, not your audio.
 - **A touch that starts on the Council, the Ring, the Moon Gate or an encounter does not scroll the page,** because turning and dragging are how they work.
-- **Heavy.** A page with all twenty-seven is about 45 MB of script.
+- **Heavy.** The original twenty-seven alone total about 45 MB of script.
 - **WebGL 2 for the moving light.** Without it everything still works: the Eye shows a still picture for each state, the Ring is a flat picture that does not turn, and the rest are drawn without the moving highlights. The Moon Gate and the Round Door do not use it.
 
 ## License
