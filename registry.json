@@ -771,6 +771,66 @@
         }
       ],
       "docs": "Scribe’s Folio is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/scribes-folio/scribes-folio.js with a script tag (not a module), then use <fellowship-scribes-folio></fellowship-scribes-folio>. Read el.value or el.lastChapter and listen for change. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "archivists-index",
+      "type": "registry:file",
+      "title": "RelicKit UI: Archivist’s Index",
+      "description": "A walnut and dark leather catalogue holding five etched slips. A brass reading frame travels along fixed rails when you pick a result. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-archivists-index>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "archivists-index/archivists-index.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/archivists-index.js"
+        }
+      ],
+      "docs": "Archivist’s Index is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/archivists-index/archivists-index.js with a script tag (not a module), then use <fellowship-archivists-index></fellowship-archivists-index>. Read el.value and listen for change; filtering does not select a note. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "market-balance",
+      "type": "registry:file",
+      "title": "RelicKit UI: Market Balance",
+      "description": "An authored market scale with a walnut foot, swinging beam and separately attached pans. The heavier side sinks as its opposite rises. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-market-balance>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "market-balance/market-balance.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/market-balance.js"
+        }
+      ],
+      "docs": "Market Balance is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/market-balance/market-balance.js with a script tag (not a module), then use <fellowship-market-balance></fellowship-market-balance>. Read el.value or handle change with detail.left and detail.right. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "courier-inlay",
+      "type": "registry:file",
+      "title": "RelicKit UI: Courier’s Inlay",
+      "description": "An original cast copper tablet and engraved dispatch slip. A deliberate press copies the route, then the metal plate flips only after the clipboard confirms the write. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-courier-inlay>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "courier-inlay/courier-inlay.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/courier-inlay.js"
+        }
+      ],
+      "docs": "Courier’s Inlay is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/courier-inlay/courier-inlay.js with a script tag (not a module), then use <fellowship-courier-inlay copy-text=\"FEN-7K\"></fellowship-courier-inlay>. Listen for copy-success. More: https://brajesh31-dev.github.io/relickit-ui/"
     }
   ]
 }
