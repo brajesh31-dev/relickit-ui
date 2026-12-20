@@ -711,6 +711,66 @@
         }
       ],
       "docs": "Travel Loom is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/travel-loom/travel-loom.js with a script tag (not a module), then use <fellowship-travel-loom></fellowship-travel-loom>. Read el.value; Juniper=1, Woad=2, Madder=4. Listen for change at the selvage. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "lamplighter-collar",
+      "type": "registry:file",
+      "title": "RelicKit UI: Lamplighter’s Collar",
+      "description": "An iron lamp frame with real machined brass, calibrated glass and grip render passes, and six curved leaves that open to amber light. One file of about 0.2 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-lamplighter-collar>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "lamplighter-collar/lamplighter-collar.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/lamplighter-collar.js"
+        }
+      ],
+      "docs": "Lamplighter’s Collar is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/lamplighter-collar/lamplighter-collar.js with a script tag (not a module), then use <fellowship-lamplighter-collar></fellowship-lamplighter-collar>. Read el.value for light percent and listen for input or change. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "portage-pins",
+      "type": "registry:file",
+      "title": "RelicKit UI: Portage Pins",
+      "description": "Brass pins lift route tiles from a stitched leather survey board. Reposition a card and its neighboring tile slides to make room. One file of about 0.2 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-portage-pins>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "portage-pins/portage-pins.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/portage-pins.js"
+        }
+      ],
+      "docs": "Portage Pins is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/portage-pins/portage-pins.js with a script tag (not a module), then use <fellowship-portage-pins></fellowship-portage-pins>. Read el.value for the ordered IDs and listen for change after a reorder. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "scribes-folio",
+      "type": "registry:file",
+      "title": "RelicKit UI: Scribe’s Folio",
+      "description": "An original hand-bound vellum field book with visible colored tabs. Selected chapters fold open over the sewn cover and can be tucked away again. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-scribes-folio>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "scribes-folio/scribes-folio.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/scribes-folio.js"
+        }
+      ],
+      "docs": "Scribe’s Folio is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/scribes-folio/scribes-folio.js with a script tag (not a module), then use <fellowship-scribes-folio></fellowship-scribes-folio>. Read el.value or el.lastChapter and listen for change. More: https://brajesh31-dev.github.io/relickit-ui/"
     }
   ]
 }
