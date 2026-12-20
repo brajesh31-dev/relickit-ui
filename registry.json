@@ -1,0 +1,956 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "relickit-ui",
+  "homepage": "https://brajesh31-dev.github.io/relickit-ui/",
+  "items": [
+    {
+      "name": "council",
+      "type": "registry:file",
+      "title": "RelicKit UI: Council",
+      "description": "A round table seen from above with nine people seated around it. Each step, the next one lays an offering on the table (sword, bow, axe, staff, shield, dagger, sling, spear, ring) and says a line out loud. The value is how many have pledged, 0 to 9. One file of about 3.0 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-council>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "stepper",
+        "progress",
+        "voice"
+      ],
+      "files": [
+        {
+          "path": "council/council.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/council.js"
+        }
+      ],
+      "docs": "Council is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/council/council.js with a script tag (not a module), then use <fellowship-council></fellowship-council>. Read el.value (0 to 9 pledges) and listen for change. el.play() runs all nine in order; calling it again pauses. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "eye",
+      "type": "registry:file",
+      "title": "RelicKit UI: Eye",
+      "description": "A burning eye inside a glass ball that shows what an AI agent is doing. Nine states: idle, listening, thinking, tool, speaking, waiting, done, error and asleep. Each has its own movement, colour and sound. One file of about 4.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-eye>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "agent",
+        "status",
+        "loader"
+      ],
+      "files": [
+        {
+          "path": "eye/eye.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/eye.js"
+        }
+      ],
+      "docs": "Eye is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/eye/eye.js with a script tag (not a module), then use <fellowship-eye></fellowship-eye>. Set el.state to idle, listening, thinking, tool, speaking, waiting, done, error or asleep from your own agent. It fires change with detail.state. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "ring",
+      "type": "registry:file",
+      "title": "RelicKit UI: Ring",
+      "description": "A loader from 0 to 100. A gold ring floats over its shadow with a line of lettering cut into each wall. Fire travels round it and the letters it has passed stay lit, along the inside for the first half and the outside for the second. The percentage is read in the middle. One file of about 1.3 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-ring>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "loader",
+        "progress",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "ring/ring.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/ring.js"
+        }
+      ],
+      "docs": "Ring is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/ring/ring.js with a script tag (not a module), then use <fellowship-ring></fellowship-ring>. Set el.value (0 to 100) from your own progress; that is silent. el.play() fills it from empty with its sounds and fires change when it closes at 100. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "gate",
+      "type": "registry:file",
+      "title": "RelicKit UI: Moon Gate",
+      "description": "A hold-to-confirm button. Two leaves of dark stone stand in a carved arch between two silver trees. Hold the star and seven runes on the arch light one by one; keep holding until the last and the leaves part on a moonlit valley. A press closes it. One file of about 0.5 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-gate>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "button",
+        "hold",
+        "confirm"
+      ],
+      "files": [
+        {
+          "path": "gate/gate.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/gate.js"
+        }
+      ],
+      "docs": "Moon Gate is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/gate/gate.js with a script tag (not a module), then use <fellowship-gate></fellowship-gate>. It fires open after a hold of about 1.1 seconds and close on the next press. Read el.value (0 or 1) and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "door",
+      "type": "registry:file",
+      "title": "RelicKit UI: Round Door",
+      "description": "A two-state switch. A round green door with a brass knob rolls from one end of an oak board to the other, under a roof of turf and flowers. On, it uncovers a leaded window with the hearth lit behind it; off, it covers the window and uncovers a silver moon. One file of about 0.5 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-door>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "animation",
+        "sound",
+        "switch",
+        "toggle"
+      ],
+      "files": [
+        {
+          "path": "door/door.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/door.js"
+        }
+      ],
+      "docs": "Round Door is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/door/door.js with a script tag (not a module), then use <fellowship-door></fellowship-door>. Read el.value (1 on, 0 off) and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "sword",
+      "type": "registry:file",
+      "title": "RelicKit UI: Reforged",
+      "description": "A two-state switch for \"merge\" and \"separate\". A broken sword lies on red velvet with its two halves glowing at the break; slide the hilt toward the tip and the blade is forged back into one. One file of about 1.3 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-sword>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "illustration",
+        "animation",
+        "sound",
+        "switch",
+        "toggle",
+        "merge"
+      ],
+      "files": [
+        {
+          "path": "sword/sword.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/sword.js"
+        }
+      ],
+      "docs": "Reforged is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/sword/sword.js with a script tag (not a module), then use <fellowship-sword></fellowship-sword>. Read el.value (0 separate, 1 merged) and listen for change, or for merge and separate. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "glass",
+      "type": "registry:file",
+      "title": "RelicKit UI: Star-glass",
+      "description": "A theme switch. A glass phial holds a small white star; lift the stopper and the light comes out, and the page switches to a light theme by putting the class \"day\" on the html element. One file of about 0.6 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-glass>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "illustration",
+        "animation",
+        "sound",
+        "switch",
+        "theme",
+        "dark-mode"
+      ],
+      "files": [
+        {
+          "path": "glass/glass.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/glass.js"
+        }
+      ],
+      "docs": "Star-glass is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/glass/glass.js with a script tag (not a module), then use <fellowship-glass></fellowship-glass>. It toggles the class \"day\" on <html>; style your light theme under :root.day. Read el.value (0 dark, 1 light) and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "bread",
+      "type": "registry:file",
+      "title": "RelicKit UI: Waybread",
+      "description": "A counter from 0 to 4. Four squares of golden bread sit in a green leaf wrapper; tap one to serve it and tap its empty space to put it back. One file of about 1.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-bread>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "illustration",
+        "animation",
+        "sound",
+        "counter",
+        "stepper",
+        "quantity"
+      ],
+      "files": [
+        {
+          "path": "bread/bread.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/bread.js"
+        }
+      ],
+      "docs": "Waybread is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/bread/bread.js with a script tag (not a module), then use <fellowship-bread></fellowship-bread>. Read el.value (0 to 4 served) and listen for change; detail.portions is a bit mask of which squares. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "pool",
+      "type": "registry:file",
+      "title": "RelicKit UI: Seeing pool",
+      "description": "A comparison slider from 0 to 100. A silver basin of water shows a white city by day on one side and by night on the other; drag the floating leaf to move the line between them. One file of about 1.9 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-pool>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "illustration",
+        "animation",
+        "sound",
+        "slider",
+        "compare",
+        "before-after"
+      ],
+      "files": [
+        {
+          "path": "pool/pool.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/pool.js"
+        }
+      ],
+      "docs": "Seeing pool is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/pool/pool.js with a script tag (not a module), then use <fellowship-pool></fellowship-pool>. Read el.value (0 to 100, the share in daylight) and listen for input while it moves. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "moth",
+      "type": "registry:file",
+      "title": "RelicKit UI: Summons",
+      "description": "A hold-to-confirm button for asking for help. A pale moth rests on a dark stone tower; hold until the gold ring fills, let go, and it flies. Tap to call it back. One file of about 1.3 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-moth>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "illustration",
+        "animation",
+        "sound",
+        "button",
+        "hold",
+        "help"
+      ],
+      "files": [
+        {
+          "path": "moth/moth.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/moth.js"
+        }
+      ],
+      "docs": "Summons is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/moth/moth.js with a script tag (not a module), then use <fellowship-moth></fellowship-moth>. Listen for request-help (a full hold) and recall. el.value is 0 perched, 1 sent. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "dam",
+      "type": "registry:file",
+      "title": "RelicKit UI: Dam",
+      "description": "A hold-to-confirm button for a destructive action, with undo. A timber dam holds a mountain pool above a forge; pull the pin up and let go, the dam breaks, the forge is flooded and a five-item queue is cleared. Undo puts it back. One file of about 2.0 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-dam>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "illustration",
+        "animation",
+        "sound",
+        "button",
+        "hold",
+        "destructive",
+        "undo"
+      ],
+      "files": [
+        {
+          "path": "dam/dam.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/dam.js"
+        }
+      ],
+      "docs": "Dam is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/dam/dam.js with a script tag (not a module), then use <fellowship-dam></fellowship-dam>. Listen for clear-queue (the dam broke) and restore (Undo). el.value is 0 closed, 1 flooded. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "bell",
+      "type": "registry:file",
+      "title": "RelicKit UI: Bell",
+      "description": "An on/off switch for notifications. A brass bell hangs in an oak and green arch; tap it and a red felt damper rises to mute it, tap again and it swings and rings. One file of about 0.9 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-bell>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "switch",
+        "toggle",
+        "notifications"
+      ],
+      "files": [
+        {
+          "path": "bell/bell.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/bell.js"
+        }
+      ],
+      "docs": "Bell is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/bell/bell.js with a script tag (not a module), then use <fellowship-bell></fellowship-bell>. Read el.value (1 ringing, 0 damped) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "reveal",
+      "type": "registry:file",
+      "title": "RelicKit UI: Reveal",
+      "description": "A press-and-hold reveal. An iron shutter in an oak door hatch lifts while you hold its brass ring and shows a short message; let go and it drops shut. One file of about 1.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-reveal>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "button",
+        "hold",
+        "reveal"
+      ],
+      "files": [
+        {
+          "path": "reveal/reveal.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/reveal.js"
+        }
+      ],
+      "docs": "Reveal is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/reveal/reveal.js with a script tag (not a module), then use <fellowship-reveal message=\"Northmere\"></fellowship-reveal>. Read el.value (1 while it is held open, otherwise 0) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "type",
+      "type": "registry:file",
+      "title": "RelicKit UI: Text size",
+      "description": "A three-way choice of text size. Three ivory keys, each cut with a larger letter A, stand on a gilded base; press one for 85%, 100% or 125%. One file of about 1.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-type>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "radio",
+        "segmented",
+        "text-size"
+      ],
+      "files": [
+        {
+          "path": "type/type.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/type.js"
+        }
+      ],
+      "docs": "Text size is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/type/type.js with a script tag (not a module), then use <fellowship-type></fellowship-type>. Read el.value (0, 1 or 2, for 85%, 100% and 125%) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "refresh",
+      "type": "registry:file",
+      "title": "RelicKit UI: Refresh",
+      "description": "A pull-to-refresh control. An iron ring hangs from an eight-sided stone door; pull it down and let go, or tap it, and it fires refresh while blue light runs through the carving. One file of about 1.0 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-refresh>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "button",
+        "pull-to-refresh",
+        "loader"
+      ],
+      "files": [
+        {
+          "path": "refresh/refresh.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/refresh.js"
+        }
+      ],
+      "docs": "Refresh is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/refresh/refresh.js with a script tag (not a module), then use <fellowship-refresh></fellowship-refresh>. Read el.value (always 0; listen for refresh) and listen for refresh, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "timer",
+      "type": "registry:file",
+      "title": "RelicKit UI: Timer",
+      "description": "A countdown timer set on a dial. Turn the leaf round a bronze wheel in five-minute steps up to an hour, tap the middle to start or pause, and it fires elapsed when the time is up. One file of about 1.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-timer>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "timer",
+        "dial",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "timer/timer.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/timer.js"
+        }
+      ],
+      "docs": "Timer is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/timer/timer.js with a script tag (not a module), then use <fellowship-timer></fellowship-timer>. Read el.value (the time set, in five-minute steps, 0 to 12) and listen for elapsed, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "music",
+      "type": "registry:file",
+      "title": "RelicKit UI: Playhead",
+      "description": "A seek bar for a 30-second tune. An amber disc slides along an oak bough wound with leaves; tap it to play or pause the harp tune inside the file, slide it to seek. One file of about 1.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-music>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "slider",
+        "audio",
+        "player",
+        "scrubber"
+      ],
+      "files": [
+        {
+          "path": "music/music.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/music.js"
+        }
+      ],
+      "docs": "Playhead is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/music/music.js with a script tag (not a module), then use <fellowship-music></fellowship-music>. Read el.value (the playhead in seconds, 0 to 30) and listen for ended, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "stereo",
+      "type": "registry:file",
+      "title": "RelicKit UI: Balance",
+      "description": "A stereo balance slider. A jewelled clasp slides along a bridle strap between two gilded horse heads, and hoofbeats move from the left speaker to the right as it goes. One file of about 1.0 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-stereo>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "slider",
+        "audio",
+        "pan"
+      ],
+      "files": [
+        {
+          "path": "stereo/stereo.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/stereo.js"
+        }
+      ],
+      "docs": "Balance is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/stereo/stereo.js with a script tag (not a module), then use <fellowship-stereo></fellowship-stereo>. Read el.value (0 to 40; 20 is the centre, 0 hard left, 40 hard right) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "rain",
+      "type": "registry:file",
+      "title": "RelicKit UI: Rain",
+      "description": "A volume slider from 0 to 100. A timber sluice gate in a stone wall is raised to let more water through, and the sound of rain gets louder with it. One file of about 1.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-rain>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "slider",
+        "volume",
+        "audio"
+      ],
+      "files": [
+        {
+          "path": "rain/rain.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/rain.js"
+        }
+      ],
+      "docs": "Rain is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/rain/rain.js with a script tag (not a module), then use <fellowship-rain></fellowship-rain>. Read el.value (the level, 0 to 100) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "send",
+      "type": "registry:file",
+      "title": "RelicKit UI: Send",
+      "description": "A send button with a short progress. Press the red arrow and four beacon towers light one after another; it fires send at once and reads Sent when the last one is lit. One file of about 1.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-send>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "button",
+        "send",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "send/send.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/send.js"
+        }
+      ],
+      "docs": "Send is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/send/send.js with a script tag (not a module), then use <fellowship-send></fellowship-send>. Read el.value (0 ready, 1 once all four beacons are lit) and listen for send, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "focus",
+      "type": "registry:file",
+      "title": "RelicKit UI: Silent Watch",
+      "description": "An on/off switch for a quiet mode. A crescent moon slides along a track of glowing green glass between dark spires; switched on, the light goes out and a moth settles on the engraved plate behind it. While it is on, a Playhead on the same page pauses and a Timer finishes without its chime. One file of about 1.8 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-focus>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "switch",
+        "toggle",
+        "do-not-disturb",
+        "focus"
+      ],
+      "files": [
+        {
+          "path": "focus/focus.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/focus.js"
+        }
+      ],
+      "docs": "Silent Watch is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/focus/focus.js with a script tag (not a module), then use <fellowship-focus></fellowship-focus>. Read el.value (1 while quiet, otherwise 0) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "lock",
+      "type": "registry:file",
+      "title": "RelicKit UI: Lock",
+      "description": "A lock and unlock switch. Two iron jaws studded with spikes meet over a keyhole; tap the key or pull them apart from the middle and they open. One file of about 1.3 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-lock>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "switch",
+        "toggle",
+        "lock"
+      ],
+      "files": [
+        {
+          "path": "lock/lock.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/lock.js"
+        }
+      ],
+      "docs": "Lock is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/lock/lock.js with a script tag (not a module), then use <fellowship-lock></fellowship-lock>. Read el.value (0 locked, 1 unlocked) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "archive",
+      "type": "registry:file",
+      "title": "RelicKit UI: Archive",
+      "description": "A slide-to-archive control with undo. A small sailing boat is dragged across a strip of sea to the far side; for five seconds it offers Undo, and it can be restored at any time after. One file of about 0.9 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-archive>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "switch",
+        "swipe",
+        "archive",
+        "undo"
+      ],
+      "files": [
+        {
+          "path": "archive/archive.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/archive.js"
+        }
+      ],
+      "docs": "Archive is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/archive/archive.js with a script tag (not a module), then use <fellowship-archive></fellowship-archive>. Read el.value (1 while archived, otherwise 0) and listen for archive, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "ward",
+      "type": "registry:file",
+      "title": "RelicKit UI: Ward",
+      "description": "A block and allow switch. A stone bridge crosses a gap with a crystal-headed staff standing over it; press and the staff strikes, the bridge parts in the middle and a dome of blue light stands in the gap. One file of about 0.6 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-ward>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "switch",
+        "toggle",
+        "block"
+      ],
+      "files": [
+        {
+          "path": "ward/ward.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/ward.js"
+        }
+      ],
+      "docs": "Ward is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/ward/ward.js with a script tag (not a module), then use <fellowship-ward></fellowship-ward>. Read el.value (1 blocked, 0 open) and listen for block, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "gallop",
+      "type": "registry:file",
+      "title": "RelicKit UI: Gallop",
+      "description": "A speed slider from 0.5× to 2×. A silver clockwork horse gallops above a rail at the speed you set, with its hoofbeats in time. One file of about 1.3 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-gallop>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "slider",
+        "speed",
+        "playback-rate"
+      ],
+      "files": [
+        {
+          "path": "gallop/gallop.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/gallop.js"
+        }
+      ],
+      "docs": "Gallop is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/gallop/gallop.js with a script tag (not a module), then use <fellowship-gallop></fellowship-gallop>. Read el.value (0 to 6; the speed is 0.5 + value / 4, so 0.5× to 2×) and listen for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "furnace",
+      "type": "registry:file",
+      "title": "RelicKit UI: Furnace",
+      "description": "A hold-to-confirm button for something that cannot be undone. A gold band hangs over a pit of fire; hold for about a second and it drops in, turning as it falls. Let go early and nothing happens. One file of about 1.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-furnace>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "button",
+        "hold",
+        "confirm",
+        "destructive"
+      ],
+      "files": [
+        {
+          "path": "furnace/furnace.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/furnace.js"
+        }
+      ],
+      "docs": "Furnace is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/furnace/furnace.js with a script tag (not a module), then use <fellowship-furnace></fellowship-furnace>. Read el.value (1 once it has fallen, 0 before) and listen for confirm, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "rally",
+      "type": "registry:file",
+      "title": "RelicKit UI: Rally",
+      "description": "An on/off switch. A great gilded horn lies above a row of five shields; press and the horn sounds and the shields rise one after another, each with its own knock. One file of about 0.7 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-rally>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "skeuomorphic",
+        "animation",
+        "sound",
+        "switch",
+        "toggle"
+      ],
+      "files": [
+        {
+          "path": "rally/rally.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/rally.js"
+        }
+      ],
+      "docs": "Rally is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/rally/rally.js with a script tag (not a module), then use <fellowship-rally></fellowship-rally>. Read el.value (1 shields up, 0 at rest) and listen for rally, or for change. It works in a form with a name. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "wayfinder",
+      "type": "registry:file",
+      "title": "RelicKit UI: Wayfinder",
+      "description": "A walnut survey board with a revolving brass needle and three inset enamel seals. Release at a detent to light the matching route. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-wayfinder>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation",
+        "sound"
+      ],
+      "files": [
+        {
+          "path": "wayfinder/wayfinder.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/wayfinder.js"
+        }
+      ],
+      "docs": "Wayfinder is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/wayfinder/wayfinder.js with a script tag (not a module), then use <fellowship-wayfinder></fellowship-wayfinder>. Read el.value for the committed route index and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "field-seal",
+      "type": "registry:file",
+      "title": "RelicKit UI: Field Seal",
+      "description": "An iron field press with a separately animated lever, sliding ram and reversible wine-wax seal. The mark appears at contact. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-field-seal>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation",
+        "sound"
+      ],
+      "files": [
+        {
+          "path": "field-seal/field-seal.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/field-seal.js"
+        }
+      ],
+      "docs": "Field Seal is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/field-seal/field-seal.js with a script tag (not a module), then use <fellowship-field-seal></fellowship-field-seal>. Read el.value and listen for seal, revoke or change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "travel-loom",
+      "type": "registry:file",
+      "title": "RelicKit UI: Travel Loom",
+      "description": "Three silk shuttles run across separate rows of a walnut travel loom. Select Juniper, Woad or Madder independently, and lift it out by tapping again. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-travel-loom>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation",
+        "sound"
+      ],
+      "files": [
+        {
+          "path": "travel-loom/travel-loom.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/travel-loom.js"
+        }
+      ],
+      "docs": "Travel Loom is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/travel-loom/travel-loom.js with a script tag (not a module), then use <fellowship-travel-loom></fellowship-travel-loom>. Read el.value; Juniper=1, Woad=2, Madder=4. Listen for change at the selvage. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "lamplighter-collar",
+      "type": "registry:file",
+      "title": "RelicKit UI: Lamplighter’s Collar",
+      "description": "An iron lamp frame with real machined brass, calibrated glass and grip render passes, and six curved leaves that open to amber light. One file of about 0.2 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-lamplighter-collar>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "lamplighter-collar/lamplighter-collar.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/lamplighter-collar.js"
+        }
+      ],
+      "docs": "Lamplighter’s Collar is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/lamplighter-collar/lamplighter-collar.js with a script tag (not a module), then use <fellowship-lamplighter-collar></fellowship-lamplighter-collar>. Read el.value for light percent and listen for input or change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "portage-pins",
+      "type": "registry:file",
+      "title": "RelicKit UI: Portage Pins",
+      "description": "Brass pins lift route tiles from a stitched leather survey board. Reposition a card and its neighboring tile slides to make room. One file of about 0.2 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-portage-pins>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "portage-pins/portage-pins.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/portage-pins.js"
+        }
+      ],
+      "docs": "Portage Pins is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/portage-pins/portage-pins.js with a script tag (not a module), then use <fellowship-portage-pins></fellowship-portage-pins>. Read el.value for the ordered IDs and listen for change after a reorder. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "scribes-folio",
+      "type": "registry:file",
+      "title": "RelicKit UI: Scribe’s Folio",
+      "description": "An original hand-bound vellum field book with visible colored tabs. Selected chapters fold open over the sewn cover and can be tucked away again. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-scribes-folio>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "scribes-folio/scribes-folio.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/scribes-folio.js"
+        }
+      ],
+      "docs": "Scribe’s Folio is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/scribes-folio/scribes-folio.js with a script tag (not a module), then use <fellowship-scribes-folio></fellowship-scribes-folio>. Read el.value or el.lastChapter and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "archivists-index",
+      "type": "registry:file",
+      "title": "RelicKit UI: Archivist’s Index",
+      "description": "A walnut and dark leather catalogue holding five etched slips. A brass reading frame travels along fixed rails when you pick a result. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-archivists-index>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "archivists-index/archivists-index.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/archivists-index.js"
+        }
+      ],
+      "docs": "Archivist’s Index is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/archivists-index/archivists-index.js with a script tag (not a module), then use <fellowship-archivists-index></fellowship-archivists-index>. Read el.value and listen for change; filtering does not select a note. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "market-balance",
+      "type": "registry:file",
+      "title": "RelicKit UI: Market Balance",
+      "description": "An authored market scale with a walnut foot, swinging beam and separately attached pans. The heavier side sinks as its opposite rises. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-market-balance>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "market-balance/market-balance.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/market-balance.js"
+        }
+      ],
+      "docs": "Market Balance is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/market-balance/market-balance.js with a script tag (not a module), then use <fellowship-market-balance></fellowship-market-balance>. Read el.value or handle change with detail.left and detail.right. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "courier-inlay",
+      "type": "registry:file",
+      "title": "RelicKit UI: Courier’s Inlay",
+      "description": "An original cast copper tablet and engraved dispatch slip. A deliberate press copies the route, then the metal plate flips only after the clipboard confirms the write. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-courier-inlay>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "courier-inlay/courier-inlay.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/courier-inlay.js"
+        }
+      ],
+      "docs": "Courier’s Inlay is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/courier-inlay/courier-inlay.js with a script tag (not a module), then use <fellowship-courier-inlay copy-text=\"FEN-7K\"></fellowship-courier-inlay>. Listen for copy-success. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "signal-pennant",
+      "type": "registry:file",
+      "title": "RelicKit UI: Signal Pennant",
+      "description": "A walnut and brass mast, real separate linen layer and a flax halyard make a physical on/off signal. Letting go early does not commit the switch. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-signal-pennant>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "signal-pennant/signal-pennant.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/signal-pennant.js"
+        }
+      ],
+      "docs": "Signal Pennant is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/signal-pennant/signal-pennant.js with a script tag (not a module), then use <fellowship-signal-pennant></fellowship-signal-pennant>. Read el.value and listen for one change on commit. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "sundial-register",
+      "type": "registry:file",
+      "title": "RelicKit UI: Sundial Register",
+      "description": "Five carved stops move an actual brass shadow across an original modeled stone sundial, changing the warm and cool light as the day turns. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-sundial-register>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "sundial-register/sundial-register.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/sundial-register.js"
+        }
+      ],
+      "docs": "Sundial Register is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/sundial-register/sundial-register.js with a script tag (not a module), then use <fellowship-sundial-register></fellowship-sundial-register>. Read el.value and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "kiln-watch",
+      "type": "registry:file",
+      "title": "RelicKit UI: Kiln Watch",
+      "description": "A brick pottery kiln and lathed vessel catch progressively warmer light as a program supplies progress. The gallery exposes a real native preview scrubber. One file of about 0.3 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-kiln-watch>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "kiln-watch/kiln-watch.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/kiln-watch.js"
+        }
+      ],
+      "docs": "Kiln Watch is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/kiln-watch/kiln-watch.js with a script tag (not a module), then use <fellowship-kiln-watch></fellowship-kiln-watch>. Set el.value from your program; add demo for a manual preview range. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "quillline",
+      "type": "registry:file",
+      "title": "RelicKit UI: Quillline",
+      "description": "A walnut writing desk with separate paper and quill layers. The quill follows focus, while the underlying textarea keeps literal multiline text. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-quillline>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "quillline/quillline.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/quillline.js"
+        }
+      ],
+      "docs": "Quillline is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/quillline/quillline.js with a script tag (not a module), then use <fellowship-quillline></fellowship-quillline>. Read el.value and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "tally-stones",
+      "type": "registry:file",
+      "title": "RelicKit UI: Tally Stones",
+      "description": "Two engraved buttons move a brass pawl and five independently rendered stones along a walnut rail. One file of about 0.2 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-tally-stones>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "tally-stones/tally-stones.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/tally-stones.js"
+        }
+      ],
+      "docs": "Tally Stones is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/tally-stones/tally-stones.js with a script tag (not a module), then use <fellowship-tally-stones></fellowship-tally-stones>. Read el.value and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    },
+    {
+      "name": "glasswright-mosaic",
+      "type": "registry:file",
+      "title": "RelicKit UI: Glasswright Mosaic",
+      "description": "Four leaded stained-glass panes change the reflected light on a separately modeled suspended witness shard. One file of about 0.4 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-glasswright-mosaic>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "glasswright-mosaic/glasswright-mosaic.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/glasswright-mosaic.js"
+        }
+      ],
+      "docs": "Glasswright Mosaic is a plain script that registers a custom element. Load https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/glasswright-mosaic/glasswright-mosaic.js with a script tag (not a module), then use <fellowship-glasswright-mosaic></fellowship-glasswright-mosaic>. Read el.value and listen for change. More: https://cdn.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/"
+    }
+  ]
+}
