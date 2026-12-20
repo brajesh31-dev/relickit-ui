@@ -11,13 +11,18 @@ const node=(tag,attrs)=>{const e=document.createElementNS(svg,tag);for(const [k,
 const template=document.createElement('template');
 template.innerHTML=`
 <style>
- :host{display:block;margin:auto;max-width:740px;color:#e1c894;font-family:Georgia,serif}
+ :host{display:block;margin:auto;width:100%;max-width:740px;color:#e1c894;font-family:Georgia,serif}
  :host([hidden]){display:none}
  .stage{aspect-ratio:900/663;position:relative;isolation:isolate}
  img,svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:contain;-webkit-user-drag:none}
  img.frame{filter:drop-shadow(0 12px 17px #000c)}
  .shuttle{will-change:transform;filter:drop-shadow(1px 3px 1.6px #0009)}
- .sw{position:absolute;width:16%;height:16%;min-width:35px;min-height:35px;display:grid;place-items:center;cursor:pointer;border-radius:16px}
+ .sw{position:absolute;height:13%;min-height:27px;display:grid;place-items:center;cursor:pointer;border-radius:10px;transform-origin:left center}
+ .sw::before{content:'';position:absolute;inset:3px 1px;opacity:0;border:1px solid var(--thread);background:#ffebbd16;border-radius:7px;pointer-events:none;transition:opacity .12s}
+ .sw:hover::before,.sw:has(input:focus-visible)::before{opacity:.86}
+ .sw::after{content:attr(data-thread);position:absolute;right:.32em;top:100%;transform:translateY(-24%);color:#ffe7b5;background:#211b14ed;border:1px solid var(--thread);padding:.17em .44em;font:italic clamp(.72rem,1.8vw,.93rem)/1.1 Georgia,serif;white-space:nowrap;border-radius:2px;pointer-events:none}
+ .sw:has(input:checked)::after{background:var(--thread);color:#191613}
+ @media(prefers-reduced-motion:reduce){.sw::before{transition:none}}
  input{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:inherit}
  .sw:has(input:focus-visible){outline:1px solid #eed59b;outline-offset:2px}
  .stage[aria-disabled=true]{filter:grayscale(.7);opacity:.68}
@@ -29,7 +34,7 @@ template.innerHTML=`
  <svg aria-hidden="true" viewBox="0 0 900 663"></svg>
 </div>
 <output class="state" aria-live="polite"></output>
-<span class="note">Tap a shuttle to weave it in or lift it out.</span>`;
+<span class="note">Tap anywhere on a labeled thread row.</span>`;
 class TravelLoom extends HTMLElement{
  static formAssociated=true;
  static get observedAttributes(){return ['value','disabled'];}
@@ -53,7 +58,12 @@ class TravelLoom extends HTMLElement{
    const tip=node('circle',{fill:colors[i],r:4.3,opacity:0});
    group.append(band,glint,seam,tip);paths.append(group);
    const shuttle=document.createElement('img');shuttle.className='shuttle';shuttle.alt='';shuttle.draggable=false;shuttle.src=A.shuttles[i];decodes.push(shuttle.decode());this.stage.append(shuttle);
-   const label=document.createElement('label');label.className='sw';label.style.left=(x*100-8)+'%';label.style.top=(y*100-8)+'%';
+   const label=document.createElement('label');label.className='sw';label.dataset.thread=labels[i];
+   const [left,top]=pts[0], angle=Math.atan2((y-top)*663,(x-left)*900);
+   label.style.left=(left*100-1)+'%';label.style.top=(top*100-6.5)+'%';
+   label.style.width=(Math.hypot((x-left)*900,(y-top)*663)/9+8)+'%';
+   label.style.transform='rotate('+angle+'rad)';
+   label.style.setProperty('--thread',colors[i]);
    const input=document.createElement('input');input.type='checkbox';input.setAttribute('aria-label',labels[i]+' thread');
    label.append(input);this.stage.append(label);
    const row={input,shuttle,band,glint,seam,tip,group,x,y,origin:end,start,progress:0,token:0,frame:0};
