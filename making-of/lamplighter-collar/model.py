@@ -117,6 +117,13 @@ for k in range(23):
  a=2*pi*k/23
  curve('Fluted lens work',[(.12*cos(a),.12*sin(a),.307),(.37*cos(a+.05),.37*sin(a+.05),.306),(.76*cos(a+.09),.76*sin(a+.09),.303)],bronze,.0048)
 glass=set(scene.objects)-frame
+curve('Winding lever',[(.82,-.43,.377),(1.05,-.55,.438),(1.21,-.64,.469)],bronze,.044)
+cylinder('Handle pin through bearing',.84,-.441,.41,.070,.044,iron,24)
+grip=cylinder('Knurled collar handle',1.23,-.65,.48,.086,.10,bronze,36,.018)
+for i in range(15):
+ a=2*pi*i/15
+ curve('Cross-grain knob teeth',[(1.23+.084*cos(a),-.65+.084*sin(a),.45),(1.23+.084*cos(a),-.65+.084*sin(a),.52)],iron,.0038)
+handle=set(scene.objects)-frame-glass
 
 def look(o,point):o.rotation_euler=(Vector(point)-o.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add(location=(0,-.67,7.9));cam=bpy.context.object
@@ -125,7 +132,7 @@ for name,loc,col,w,size in [('Workshop light',(-2.4,-3.5,5.2),(1,.71,.43),475,3.
  bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.name=name;o.data.color=col;o.data.energy=w;o.data.size=size;look(o,(0,0,.2))
 def uv(v):
  p=world_to_camera_view(scene,cam,Vector(v));return [round(p.x,6),round(1-p.y,6)]
-(out/'positions.json').write_text(json.dumps({'center':uv((0,0,.31)),'irisRim':uv((.834,0,.31)),'collarRim':uv((1.02,0,.31))},indent=2)+'\n')
-for visible,name in [(frame,'housing'),(glass,'lens')]:
- for o in frame|glass:o.hide_render=o not in visible
+(out/'positions.json').write_text(json.dumps({'center':uv((0,0,.31)),'irisRim':uv((.834,0,.31)),'collarRim':uv((1.02,0,.31)),'handle':uv((1.23,-.65,.52))},indent=2)+'\n')
+for visible,name in [(frame,'housing'),(glass,'lens'),(handle,'handle')]:
+ for o in frame|glass|handle:o.hide_render=o not in visible
  scene.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
