@@ -28,7 +28,7 @@ template.innerHTML=`
  .spill{mix-blend-mode:screen;opacity:.34}
  .range{opacity:0;pointer-events:auto;z-index:5;touch-action:pan-y;cursor:grab;margin:0}
  .range:active{cursor:grabbing;touch-action:none}
- .stage:focus-within::after{content:'';position:absolute;inset:8% 9%;border:1px solid #ba9c6590;border-radius:35px;pointer-events:none}
+ .stage:has(.range:focus-visible)::after{content:'';position:absolute;inset:8% 9%;border:1px solid #ba9c6590;border-radius:35px;pointer-events:none}
  .foot{margin:-.9rem auto 1.2rem;text-align:center;max-width:32rem;padding:0 1rem}
  .choice{display:block;font-size:clamp(1.18rem,3.65vw,1.65rem);letter-spacing:.07em;text-transform:uppercase;font-variant:small-caps;color:#f0d8a6}
  .note{display:block;margin-top:.35rem;font-size:clamp(.86rem,2.55vw,1.01rem);line-height:1.5;color:#c3b392;font-style:italic}
@@ -193,7 +193,7 @@ class Wayfinder extends HTMLElement{
   this.ui.ring.style.opacity=String(this.#phase*.46);
  }
  #knock(){
-  if(!this.hasAttribute('sound')||document.hidden)return;
+  if(!this.hasAttribute('sound')||document.hidden||window.RelicKit?.muted||window.Fellowship?.muted)return;
   try{
    const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return;
    this.#audio??=new Context({latencyHint:'interactive'});
