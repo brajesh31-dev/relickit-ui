@@ -31,10 +31,10 @@
 // The gallery: every control on one page, with its install line and a prompt that hands a coding agent the real file.
 // Each control is a file of one to several megabytes, so a card only fetches its file when it is about to scroll into view.
 const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight'.split(' ');
-const count = WORDS[ITEMS.length], Count = count[0].toUpperCase() + count.slice(1);
+const count = WORDS[ITEMS.length] || String(ITEMS.length), Count = count[0].toUpperCase() + count.slice(1);
 const sizes = ITEMS.map((it) => Number(it.mb));
 document.getElementById('lede').textContent = `${Count} ordinary controls, each built as a prop from a fantasy film. The notifications switch is a brass bell. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one says a line. Under every prop is a real control that works with a keyboard.`;
-document.getElementById('note').innerHTML = `Each control is one file with its artwork and sounds inside it, between ${Math.min(...sizes)} and ${Math.max(...sizes)} MB, so this page fetches a control only when you scroll to it. Sound starts with your first tap. Everything settles straight to its end state for <code>prefers-reduced-motion</code>. An unofficial study inspired by fantasy films; not affiliated with or endorsed by any rights holder. Sound effects from the <a href="https://elevenlabs.io/">ElevenLabs</a> library.`;
+document.getElementById('note').innerHTML = `Each control is one file with its artwork and sounds inside it, between ${Math.min(...sizes)} and ${Math.max(...sizes)} MB, so this page fetches a control only when you scroll to it. Sound starts with your first tap. Everything settles straight to its end state for <code>prefers-reduced-motion</code>. An unofficial study inspired by fantasy films; not affiliated with or endorsed by any rights holder. Original gallery sound effects from the <a href="https://elevenlabs.io/">ElevenLabs</a> library. The new survey-room instruments synthesize their own contact sounds.`;
 
 const SKILL = { url: new URL('../skills/relickit-ui/SKILL.md', location.href).href, install: `npx skills add ${REPO}` };
 const fileUrl = (id) => new URL(`../${id}/${id}.js`, location.href).href;
@@ -61,7 +61,7 @@ for (const g of GROUPS) {
   section.querySelector('h2').textContent = g.title; section.querySelector('.sub').textContent = g.line;
   groups.append(section);
   for (const it of ITEMS.filter((x) => x.kit === g.kit)) {
-    const card = document.createElement('article'); card.className = 'piece'; card.id = it.id;
+    const card = document.createElement('article'); card.className = it.standalone ? 'piece survey-piece' : 'piece'; card.id = it.id;
     card.innerHTML = `<h3><b>${String(++n).padStart(2, '0')}</b>${it.name}</h3><p class="tag"><code>&lt;${it.tag}&gt;</code></p><p class="sub">${it.sub}</p>
       <div class="stage" style="--shape:${it.shape};--wide:${it.width}px"><form>${it.html}</form></div>
       <p class="said" aria-live="polite"></p><p class="hint">${it.hint}</p>
