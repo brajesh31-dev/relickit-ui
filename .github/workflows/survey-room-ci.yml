@@ -1,0 +1,42 @@
+name: Verify the RelicKit survey room
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: relickit-survey-room-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify bundle bytes and catalog generation
+        run: |
+          node tools/build.mjs --check
+          node tools/docs.mjs --check
+          for name in wayfinder field-seal travel-loom; do node "making-of/$name/bundle.mjs" --check; done
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - name: Check tactile gestures, commit, reverse, touch and reduced motion
+        env:
+          SHOTS: ${{ runner.temp }}/survey-room-shots
+        run: |
+          node tools/test-field-seal.mjs
+          node tools/test-travel-loom.mjs
+          node tools/test-survey-gallery.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: relickit-survey-room-review
+          path: ${{ runner.temp }}/survey-room-shots/*.png
+          if-no-files-found: error
