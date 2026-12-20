@@ -831,6 +831,66 @@
         }
       ],
       "docs": "Courier’s Inlay is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/courier-inlay/courier-inlay.js with a script tag (not a module), then use <fellowship-courier-inlay copy-text=\"FEN-7K\"></fellowship-courier-inlay>. Listen for copy-success. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "signal-pennant",
+      "type": "registry:file",
+      "title": "RelicKit UI: Signal Pennant",
+      "description": "A walnut and brass mast, real separate linen layer and a flax halyard make a physical on/off signal. Letting go early does not commit the switch. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-signal-pennant>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "signal-pennant/signal-pennant.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/signal-pennant.js"
+        }
+      ],
+      "docs": "Signal Pennant is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/signal-pennant/signal-pennant.js with a script tag (not a module), then use <fellowship-signal-pennant></fellowship-signal-pennant>. Read el.value and listen for one change on commit. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "sundial-register",
+      "type": "registry:file",
+      "title": "RelicKit UI: Sundial Register",
+      "description": "Five carved stops move an actual brass shadow across an original modeled stone sundial, changing the warm and cool light as the day turns. One file of about 0.1 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-sundial-register>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "sundial-register/sundial-register.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/sundial-register.js"
+        }
+      ],
+      "docs": "Sundial Register is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/sundial-register/sundial-register.js with a script tag (not a module), then use <fellowship-sundial-register></fellowship-sundial-register>. Read el.value and listen for change. More: https://brajesh31-dev.github.io/relickit-ui/"
+    },
+    {
+      "name": "kiln-watch",
+      "type": "registry:file",
+      "title": "RelicKit UI: Kiln Watch",
+      "description": "A brick pottery kiln and lathed vessel catch progressively warmer light as a program supplies progress. The gallery exposes a real native preview scrubber. One file of about 0.3 MB with its artwork and sounds inside it, no dependencies, defines <fellowship-kiln-watch>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "fantasy",
+        "original-blender",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "kiln-watch/kiln-watch.js",
+          "type": "registry:file",
+          "target": "~/public/relickit-ui/kiln-watch.js"
+        }
+      ],
+      "docs": "Kiln Watch is a plain script that registers a custom element. Load https://brajesh31-dev.github.io/relickit-ui/kiln-watch/kiln-watch.js with a script tag (not a module), then use <fellowship-kiln-watch></fellowship-kiln-watch>. Set el.value from your program; add demo for a manual preview range. More: https://brajesh31-dev.github.io/relickit-ui/"
     }
   ]
 }
