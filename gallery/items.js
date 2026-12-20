@@ -1,0 +1,942 @@
+// Written by tools/docs.mjs from tools/spec.mjs. Edit the spec, not this file.
+const REPO = "brajesh31-dev/relickit-ui";
+const GROUPS = [
+ {
+  "kit": "scene",
+  "title": "Scenes",
+  "line": "Painted and modeled set pieces, each with a real control."
+ },
+ {
+  "kit": "encounter",
+  "title": "Encounters",
+  "line": "Six painted props, lit so the light follows the pointer."
+ },
+ {
+  "kit": "mechanism",
+  "title": "Mechanisms",
+  "line": "Sixteen small machines in brass, oak, iron and stone, built as 3D models and lit in the browser."
+ }
+];
+const ITEMS = [
+ {
+  "id": "council",
+  "kit": "scene",
+  "name": "Council",
+  "tag": "fellowship-council",
+  "sub": "A nine-step stepper around a table.",
+  "html": "<fellowship-council name=\"council\"></fellowship-council>",
+  "hint": "Tap the centre for the next pledge, or turn the table clockwise. Tap a seat to jump to it.",
+  "prop": "value",
+  "words": "line",
+  "buttons": [
+   [
+    "Play all nine",
+    "el.play()"
+   ],
+   [
+    "Clear",
+    "el.value = 0"
+   ]
+  ],
+  "shape": 1,
+  "width": 620,
+  "mb": "3.0",
+  "wire": [
+   "Use <fellowship-council></fellowship-council>. Read el.value (0 to 9 pledges) and listen for change. el.play() runs all nine in order; calling it again pauses.",
+   "It is one slider. The element itself has role=\"slider\" and takes focus. Right or Up is the next pledge, Left or Down takes one back, Home clears the table, End queues all nine, Escape drops anything still queued.",
+   "The value moves when each person lets go, not when you ask. Ask for three steps quickly and the lines are queued with a pause between speakers; input and change fire once per pledge as it lands.",
+   "Setting el.value is silent and immediate, for restoring a saved position. el.reset() clears the table the same way. el.lines is the nine offerings and their lines."
+  ]
+ },
+ {
+  "id": "eye",
+  "kit": "scene",
+  "name": "Eye",
+  "tag": "fellowship-eye",
+  "sub": "An agent status light with nine states.",
+  "html": "<fellowship-eye name=\"eye\"></fellowship-eye>",
+  "hint": "Tap the eye to step through its nine states.",
+  "prop": "state",
+  "words": "label",
+  "buttons": [
+   [
+    "Run a turn",
+    "el.run()"
+   ],
+   [
+    "Idle",
+    "el.stop()"
+   ]
+  ],
+  "shape": 1,
+  "width": 520,
+  "mb": "4.4",
+  "wire": [
+   "Use <fellowship-eye></fellowship-eye>. Set el.state to idle, listening, thinking, tool, speaking, waiting, done, error or asleep from your own agent. It fires change with detail.state.",
+   "el.state is the whole interface. el.states lists the nine names, el.label is the current one with a capital (\"Thinking\"), and that label is also the element's aria-label.",
+   "It is a button, so it takes focus and a tap, Space or Enter steps to the next state. That is for looking at it; in a real app you set the state yourself.",
+   "It stays silent until somebody touches it or you call el.run(). After that each state change plays its sound."
+  ]
+ },
+ {
+  "id": "ring",
+  "kit": "scene",
+  "name": "Ring",
+  "tag": "fellowship-ring",
+  "sub": "A loader that lights an inscription round a gold ring.",
+  "html": "<fellowship-ring name=\"ring\" value=\"63\"></fellowship-ring>",
+  "hint": "Tap the ring to play it through. Drag round it, or use the arrow keys, to set it by hand.",
+  "prop": "value",
+  "words": "aria",
+  "buttons": [
+   [
+    "Play",
+    "el.play()"
+   ],
+   [
+    "Empty",
+    "el.value = 0"
+   ],
+   [
+    "Half",
+    "el.value = 50"
+   ]
+  ],
+  "shape": 0.533,
+  "width": 600,
+  "mb": "1.3",
+  "wire": [
+   "Use <fellowship-ring></fellowship-ring>. Set el.value (0 to 100) from your own progress; that is silent. el.play() fills it from empty with its sounds and fires change when it closes at 100.",
+   "el.value is the whole interface. Setting it moves the fire at once, without a sound or an event, so you can drive it from a download or a job. The number in the middle and aria-valuenow follow it.",
+   "el.play() fills it from empty over five seconds, or the duration attribute, with its sounds. input fires as the number climbs and change once when the circle closes.",
+   "A tap, Space or Enter replays it, and a drag or an arrow key sets it by hand. That is for looking at it. Put the inert attribute on the element if nobody should be able to move it."
+  ]
+ },
+ {
+  "id": "gate",
+  "kit": "scene",
+  "name": "Moon Gate",
+  "tag": "fellowship-gate",
+  "sub": "A hold-to-confirm button on a gate of runes.",
+  "html": "<fellowship-gate name=\"gate\"></fellowship-gate>",
+  "hint": "Hold the star until the seventh rune lights. Press again to close it.",
+  "prop": "value",
+  "words": "aria",
+  "buttons": [
+   [
+    "Open",
+    "el.value = 1"
+   ],
+   [
+    "Close",
+    "el.value = 0"
+   ]
+  ],
+  "shape": 0.8,
+  "width": 480,
+  "mb": "0.5",
+  "wire": [
+   "Use <fellowship-gate></fellowship-gate>. It fires open after a hold of about 1.1 seconds and close on the next press. Read el.value (0 or 1) and listen for change.",
+   "A real button does the work. The picture is a canvas; over it sits an ordinary <button> with aria-pressed, whose label changes from \"Hold to open the gate\" to \"Close the gate\".",
+   "Keys. Hold Space or Enter for the same 1.1 seconds; let go early to cancel. Once it is open, one press closes it.",
+   "Events. input and change fire when it opens and when it closes, then open or close. All bubble and carry detail.value."
+  ]
+ },
+ {
+  "id": "door",
+  "kit": "scene",
+  "name": "Round Door",
+  "tag": "fellowship-door",
+  "sub": "A switch on a round green door.",
+  "html": "<fellowship-door name=\"door\"></fellowship-door>",
+  "hint": "Tap the door to roll it across.",
+  "prop": "value",
+  "words": "aria",
+  "buttons": [
+   [
+    "On",
+    "el.value = 1"
+   ],
+   [
+    "Off",
+    "el.value = 0"
+   ]
+  ],
+  "shape": 0.667,
+  "width": 520,
+  "mb": "0.5",
+  "wire": [
+   "Use <fellowship-door></fellowship-door>. Read el.value (1 on, 0 off) and listen for change.",
+   "A real button does the work. The picture is a canvas; over it sits an ordinary <button> with role=\"switch\" and aria-checked. Space or Enter works it.",
+   "Events. input and change fire on every tap. Both bubble and carry detail.value.",
+   "Setting el.value is silent, for restoring a saved state: the door rolls, with no sound and no event."
+  ]
+ },
+ {
+  "id": "sword",
+  "kit": "encounter",
+  "name": "Reforged",
+  "tag": "fellowship-sword",
+  "sub": "A merge switch that joins a broken sword.",
+  "html": "<fellowship-sword name=\"sword\"></fellowship-sword>",
+  "hint": "Slide the hilt toward the tip, or tap the blade. Tap again to separate it.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.74,
+  "width": 560,
+  "mb": "1.3",
+  "wire": [
+   "Use <fellowship-sword></fellowship-sword>. Read el.value (0 separate, 1 merged) and listen for change, or for merge and separate.",
+   "The value is a number: 0 separate, 1 merged. Set el.value or the value attribute to change it.",
+   "Keys. Space or Enter joins and separates."
+  ]
+ },
+ {
+  "id": "glass",
+  "kit": "encounter",
+  "name": "Star-glass",
+  "tag": "fellowship-glass",
+  "sub": "A light-mode switch in a bottle.",
+  "html": "<fellowship-glass name=\"glass\"></fellowship-glass>",
+  "hint": "Tap the bottle or lift the stopper to switch this page to its light theme.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.74,
+  "width": 560,
+  "mb": "0.6",
+  "wire": [
+   "Use <fellowship-glass></fellowship-glass>. It toggles the class \"day\" on <html>; style your light theme under :root.day. Read el.value (0 dark, 1 light) and listen for change.",
+   "The value is a number: 0 dark, 1 light. Set el.value or the value attribute to change it.",
+   "Keys. Space or Enter toggles, Up or Right opens, Down or Left closes. It has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "bread",
+  "kit": "encounter",
+  "name": "Waybread",
+  "tag": "fellowship-bread",
+  "sub": "A portion counter, four squares in a leaf.",
+  "html": "<fellowship-bread name=\"bread\"></fellowship-bread>",
+  "hint": "Tap a square to serve it. Tap its empty space to put it back.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.74,
+  "width": 560,
+  "mb": "1.4",
+  "wire": [
+   "Use <fellowship-bread></fellowship-bread>. Read el.value (0 to 4 served) and listen for change; detail.portions is a bit mask of which squares.",
+   "The value is a number: how many squares are served, 0 to 4. Set el.value or the value attribute to change it.",
+   "Keys. Tab moves between the four squares; Space or Enter serves or returns one. Each square is its own button with aria-pressed."
+  ]
+ },
+ {
+  "id": "pool",
+  "kit": "encounter",
+  "name": "Seeing pool",
+  "tag": "fellowship-pool",
+  "sub": "A before-and-after slider in a basin of water.",
+  "html": "<fellowship-pool name=\"pool\"></fellowship-pool>",
+  "hint": "Drag the leaf to move between day and night.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.74,
+  "width": 560,
+  "mb": "1.9",
+  "wire": [
+   "Use <fellowship-pool></fellowship-pool>. Read el.value (0 to 100, the share in daylight) and listen for input while it moves.",
+   "The value is a number: the share of the pool in daylight, 0 to 100. Set el.value or the value attribute to change it.",
+   "Keys. Arrows move 5, Shift and an arrow moves 1, Home and End go to the edges, Space or Enter flips between them. It has role=\"slider\"."
+  ]
+ },
+ {
+  "id": "moth",
+  "kit": "encounter",
+  "name": "Summons",
+  "tag": "fellowship-moth",
+  "sub": "A hold-to-send button on a moth.",
+  "html": "<fellowship-moth name=\"moth\"></fellowship-moth>",
+  "hint": "Hold until the gold ring fills, then let go. Tap again to call it back.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.74,
+  "width": 560,
+  "mb": "1.3",
+  "wire": [
+   "Use <fellowship-moth></fellowship-moth>. Listen for request-help (a full hold) and recall. el.value is 0 perched, 1 sent.",
+   "The value is a number: 0 perched, 1 sent. Set el.value or the value attribute to change it.",
+   "Keys. Hold Space or Enter for 0.6 seconds, then let go. Once it is sent, Space or Enter recalls it."
+  ]
+ },
+ {
+  "id": "dam",
+  "kit": "encounter",
+  "name": "Dam",
+  "tag": "fellowship-dam",
+  "sub": "A hold-to-clear button that floods a queue away.",
+  "html": "<fellowship-dam name=\"dam\"></fellowship-dam>",
+  "hint": "Pull the ring at the top upward and let go. Undo brings the queue back.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.74,
+  "width": 560,
+  "mb": "2.0",
+  "wire": [
+   "Use <fellowship-dam></fellowship-dam>. Listen for clear-queue (the dam broke) and restore (Undo). el.value is 0 closed, 1 flooded.",
+   "The value is a number: 0 closed, 1 flooded. Set el.value or the value attribute to change it.",
+   "Keys. Hold Space or Enter for 0.6 seconds, then let go. Undo is a second, ordinary button that appears under the picture."
+  ]
+ },
+ {
+  "id": "bell",
+  "kit": "mechanism",
+  "name": "Bell",
+  "tag": "fellowship-bell",
+  "sub": "A notifications switch that is a brass bell.",
+  "html": "<fellowship-bell name=\"bell\"></fellowship-bell>",
+  "hint": "Tap the bell to ring it or damp it.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "0.9",
+  "wire": [
+   "Use <fellowship-bell></fellowship-bell>. Read el.value (1 ringing, 0 damped) and listen for change. It works in a form with a name.",
+   "The value is a number: 1 ringing, 0 damped. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it. Its button has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "reveal",
+  "kit": "mechanism",
+  "name": "Reveal",
+  "tag": "fellowship-reveal",
+  "sub": "A hold-to-read shutter.",
+  "html": "<fellowship-reveal name=\"reveal\" message=\"Northmere\"></fellowship-reveal>",
+  "hint": "Hold the brass ring to lift the shutter.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.4",
+  "wire": [
+   "Use <fellowship-reveal message=\"Northmere\"></fellowship-reveal>. Read el.value (1 while it is held open, otherwise 0) and listen for change. It works in a form with a name.",
+   "The value is a number: 1 while it is held open, otherwise 0. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it."
+  ]
+ },
+ {
+  "id": "type",
+  "kit": "mechanism",
+  "name": "Text size",
+  "tag": "fellowship-type",
+  "sub": "Three ivory keys for small, medium and large.",
+  "html": "<fellowship-type name=\"type\"></fellowship-type>",
+  "hint": "Press a key to choose a size.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.4",
+  "wire": [
+   "Use <fellowship-type></fellowship-type>. Read el.value (0, 1 or 2, for 85%, 100% and 125%) and listen for change. It works in a form with a name.",
+   "The value is a number: 0, 1 or 2, for 85%, 100% and 125%. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Each key is its own button with aria-pressed. Left and Right move between them and choose; Home and End go to the ends."
+  ]
+ },
+ {
+  "id": "refresh",
+  "kit": "mechanism",
+  "name": "Refresh",
+  "tag": "fellowship-refresh",
+  "sub": "Pull-to-refresh on an iron ring.",
+  "html": "<fellowship-refresh name=\"refresh\"></fellowship-refresh>",
+  "hint": "Pull the ring down and let go, or tap it.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.0",
+  "wire": [
+   "Use <fellowship-refresh></fellowship-refresh>. Read el.value (always 0; listen for refresh) and listen for refresh, or for change. It works in a form with a name.",
+   "The value is a number: always 0; listen for refresh. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it."
+  ]
+ },
+ {
+  "id": "timer",
+  "kit": "mechanism",
+  "name": "Timer",
+  "tag": "fellowship-timer",
+  "sub": "A dial timer in five-minute steps.",
+  "html": "<fellowship-timer name=\"timer\"></fellowship-timer>",
+  "hint": "Turn the leaf to set the minutes. Tap the middle to start or pause.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.1",
+  "wire": [
+   "Use <fellowship-timer></fellowship-timer>. Read el.value (the time set, in five-minute steps, 0 to 12) and listen for elapsed, or for change. It works in a form with a name.",
+   "The value is a number: the time set, in five-minute steps, 0 to 12. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Arrows change it by five minutes, Home clears it, End sets an hour. Space or Enter starts and pauses. Its button has role=\"slider\"."
+  ]
+ },
+ {
+  "id": "music",
+  "kit": "mechanism",
+  "name": "Playhead",
+  "tag": "fellowship-music",
+  "sub": "A seek bar with a tune inside it.",
+  "html": "<fellowship-music name=\"music\"></fellowship-music>",
+  "hint": "Tap the amber disc to play or pause. Slide it to seek.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.1",
+  "wire": [
+   "Use <fellowship-music></fellowship-music>. Read el.value (the playhead in seconds, 0 to 30) and listen for ended, or for change. It works in a form with a name.",
+   "The value is a number: the playhead in seconds, 0 to 30. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Arrows move one second, Home and End go to the ends. Space or Enter plays and pauses. Its button has role=\"slider\"."
+  ]
+ },
+ {
+  "id": "stereo",
+  "kit": "mechanism",
+  "name": "Balance",
+  "tag": "fellowship-stereo",
+  "sub": "A left and right balance slider.",
+  "html": "<fellowship-stereo name=\"stereo\"></fellowship-stereo>",
+  "hint": "Slide the clasp left and right. Use headphones to hear it move.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.0",
+  "wire": [
+   "Use <fellowship-stereo></fellowship-stereo>. Read el.value (0 to 40; 20 is the centre, 0 hard left, 40 hard right) and listen for change. It works in a form with a name.",
+   "The value is a number: 0 to 40; 20 is the centre, 0 hard left, 40 hard right. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Arrows move one step (5%), Home and End go hard left and right. Its button has role=\"slider\"."
+  ]
+ },
+ {
+  "id": "rain",
+  "kit": "mechanism",
+  "name": "Rain",
+  "tag": "fellowship-rain",
+  "sub": "A volume slider that is a sluice gate.",
+  "html": "<fellowship-rain name=\"rain\"></fellowship-rain>",
+  "hint": "Drag the gate up for more rain, down for less.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.4",
+  "wire": [
+   "Use <fellowship-rain></fellowship-rain>. Read el.value (the level, 0 to 100) and listen for change. It works in a form with a name.",
+   "The value is a number: the level, 0 to 100. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Arrows change it by one, Home closes the gate, End opens it fully. Its button has role=\"slider\"."
+  ]
+ },
+ {
+  "id": "send",
+  "kit": "mechanism",
+  "name": "Send",
+  "tag": "fellowship-send",
+  "sub": "A send button that lights four beacons.",
+  "html": "<fellowship-send name=\"send\"></fellowship-send>",
+  "hint": "Press the red arrow.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.1",
+  "wire": [
+   "Use <fellowship-send></fellowship-send>. Read el.value (0 ready, 1 once all four beacons are lit) and listen for send, or for change. It works in a form with a name.",
+   "The value is a number: 0 ready, 1 once all four beacons are lit. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it."
+  ]
+ },
+ {
+  "id": "focus",
+  "kit": "mechanism",
+  "name": "Silent Watch",
+  "tag": "fellowship-focus",
+  "sub": "A do-not-disturb switch.",
+  "html": "<fellowship-focus name=\"focus\"></fellowship-focus>",
+  "hint": "Slide the moon to the right, or tap. A moth lands after a few seconds.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.8",
+  "wire": [
+   "Use <fellowship-focus></fellowship-focus>. Read el.value (1 while quiet, otherwise 0) and listen for change. It works in a form with a name.",
+   "The value is a number: 1 while quiet, otherwise 0. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it. Its button has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "lock",
+  "kit": "mechanism",
+  "name": "Lock",
+  "tag": "fellowship-lock",
+  "sub": "A lock switch with iron teeth.",
+  "html": "<fellowship-lock name=\"lock\"></fellowship-lock>",
+  "hint": "Tap the keyhole, or pull the two halves apart from the middle.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.3",
+  "wire": [
+   "Use <fellowship-lock></fellowship-lock>. Read el.value (0 locked, 1 unlocked) and listen for change. It works in a form with a name.",
+   "The value is a number: 0 locked, 1 unlocked. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it. Its button has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "archive",
+  "kit": "mechanism",
+  "name": "Archive",
+  "tag": "fellowship-archive",
+  "sub": "Slide to archive, with undo.",
+  "html": "<fellowship-archive name=\"archive\"></fellowship-archive>",
+  "hint": "Drag the boat to the right. Tap again to undo.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "0.9",
+  "wire": [
+   "Use <fellowship-archive></fellowship-archive>. Read el.value (1 while archived, otherwise 0) and listen for archive, or for change. It works in a form with a name.",
+   "The value is a number: 1 while archived, otherwise 0. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it. Its button has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "ward",
+  "kit": "mechanism",
+  "name": "Ward",
+  "tag": "fellowship-ward",
+  "sub": "A block switch that breaks a bridge.",
+  "html": "<fellowship-ward name=\"ward\"></fellowship-ward>",
+  "hint": "Press the staff to break the bridge. Press again to mend it.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "0.6",
+  "wire": [
+   "Use <fellowship-ward></fellowship-ward>. Read el.value (1 blocked, 0 open) and listen for block, or for change. It works in a form with a name.",
+   "The value is a number: 1 blocked, 0 open. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it. Its button has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "gallop",
+  "kit": "mechanism",
+  "name": "Gallop",
+  "tag": "fellowship-gallop",
+  "sub": "A playback-speed slider with a running horse.",
+  "html": "<fellowship-gallop name=\"gallop\"></fellowship-gallop>",
+  "hint": "Drag along the rail to set the pace. Tap the horse to run it again.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.3",
+  "wire": [
+   "Use <fellowship-gallop></fellowship-gallop>. Read el.value (0 to 6; the speed is 0.5 + value / 4, so 0.5× to 2×) and listen for change. It works in a form with a name.",
+   "The value is a number: 0 to 6; the speed is 0.5 + value / 4, so 0.5× to 2×. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Arrows move one step (0.25×), Home and End go to 0.5× and 2×. Space or Enter runs the horse again. Its button has role=\"slider\"."
+  ]
+ },
+ {
+  "id": "furnace",
+  "kit": "mechanism",
+  "name": "Furnace",
+  "tag": "fellowship-furnace",
+  "sub": "Hold to confirm, over a pit of fire.",
+  "html": "<fellowship-furnace name=\"furnace\"></fellowship-furnace>",
+  "hint": "Hold for about a second to let it fall. Let go early to cancel.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "1.4",
+  "wire": [
+   "Use <fellowship-furnace></fellowship-furnace>. Read el.value (1 once it has fallen, 0 before) and listen for confirm, or for change. It works in a form with a name.",
+   "The value is a number: 1 once it has fallen, 0 before. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Hold Space or Enter for about a second. Escape while holding cancels. Afterwards, Space or Enter resets it."
+  ]
+ },
+ {
+  "id": "rally",
+  "kit": "mechanism",
+  "name": "Rally",
+  "tag": "fellowship-rally",
+  "sub": "A switch that raises five shields.",
+  "html": "<fellowship-rally name=\"rally\"></fellowship-rally>",
+  "hint": "Press the horn to raise the shields. Press again to lower them.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.543,
+  "width": 340,
+  "mb": "0.7",
+  "wire": [
+   "Use <fellowship-rally></fellowship-rally>. Read el.value (1 shields up, 0 at rest) and listen for rally, or for change. It works in a form with a name.",
+   "The value is a number: 1 shields up, 0 at rest. Set el.value or the value attribute to change it without a sound.",
+   "Keys. Space or Enter works it. Its button has role=\"switch\"."
+  ]
+ },
+ {
+  "id": "wayfinder",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Wayfinder",
+  "tag": "fellowship-wayfinder",
+  "sub": "Turn a bronze needle to select the next passage.",
+  "html": "<fellowship-wayfinder name=\"wayfinder\" sound></fellowship-wayfinder>",
+  "hint": "Tap a seal, drag the needle, or use arrow keys.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.728,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-wayfinder></fellowship-wayfinder>. Read el.value for the committed route index and listen for change.",
+   "Keyboard arrows select routes; Home and End go to the ends. Escape cancels before the detent.",
+   "Commit happens at contact, then the survey trace reaches its enamel seal.",
+   "Use a name attribute for form submission."
+  ]
+ },
+ {
+  "id": "field-seal",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Field Seal",
+  "tag": "fellowship-field-seal",
+  "sub": "Pull the press lever to leave a seal on the paper.",
+  "html": "<fellowship-field-seal name=\"field-seal\" sound></fellowship-field-seal>",
+  "hint": "Click the press or drag the marked handle. Lift the page tab to undo.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.845,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-field-seal></fellowship-field-seal>. Read el.value and listen for seal, revoke or change.",
+   "A short drag or Escape cancels before physical contact.",
+   "After contact the ram lifts and the wax impression stays in place until the paper tab is activated.",
+   "Enter or Space works the lever and paper tab. Use a name to include the review state in a form."
+  ]
+ },
+ {
+  "id": "travel-loom",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Travel Loom",
+  "tag": "fellowship-travel-loom",
+  "sub": "Choose independent threads on a walnut loom.",
+  "html": "<fellowship-travel-loom name=\"travel-loom\" sound></fellowship-travel-loom>",
+  "hint": "Tap a labeled thread row, or Tab and press Space.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.737,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-travel-loom></fellowship-travel-loom>. Read el.value; Juniper=1, Woad=2, Madder=4. Listen for change at the selvage.",
+   "Each shuttle has a separate native checkbox. A selected strand remains after the shuttle returns empty.",
+   "Change fires once at contact; reversing before contact cancels the earlier selection.",
+   "The form value combines the selected threads as a bitmask."
+  ]
+ },
+ {
+  "id": "lamplighter-collar",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Lamplighter’s Collar",
+  "tag": "fellowship-lamplighter-collar",
+  "sub": "Turn the collar to set the aperture and the light.",
+  "html": "<fellowship-lamplighter-collar name=\"lamplighter-collar\" sound></fellowship-lamplighter-collar>",
+  "hint": "Drag the marked bronze handle or tap around the collar.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.789,
+  "width": 640,
+  "mb": "0.2",
+  "wire": [
+   "Use <fellowship-lamplighter-collar></fellowship-lamplighter-collar>. Read el.value for light percent and listen for input or change.",
+   "Native range keyboard support. Home and End go to 0 and 100.",
+   "Drag either way; the light spreads as the aperture opens. Escape cancels a pending drag.",
+   "With name, the current percent is included in the form."
+  ]
+ },
+ {
+  "id": "portage-pins",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Portage Pins",
+  "tag": "fellowship-portage-pins",
+  "sub": "Drag brass survey pins to reorder three stops.",
+  "html": "<fellowship-portage-pins name=\"portage-pins\" sound></fellowship-portage-pins>",
+  "hint": "Drag a brass pin onto another tile, or tap a source and then a destination.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.603,
+  "width": 640,
+  "mb": "0.2",
+  "wire": [
+   "Use <fellowship-portage-pins></fellowship-portage-pins>. Read el.value for the ordered IDs and listen for change after a reorder.",
+   "Direct mouse and touch drag; two taps also reorder.",
+   "Space lifts a pin, arrows choose where it lands, and Escape cancels.",
+   "A committed reorder emits one change and updates the form."
+  ]
+ },
+ {
+  "id": "scribes-folio",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Scribe’s Folio",
+  "tag": "fellowship-scribes-folio",
+  "sub": "Lift a colored thumb tab to unfold the corresponding note.",
+  "html": "<fellowship-scribes-folio name=\"scribes-folio\"></fellowship-scribes-folio>",
+  "hint": "Tap a colored tab, or use Tab and Enter. Fold back closes the leaf.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.758,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-scribes-folio></fellowship-scribes-folio>. Read el.value or el.lastChapter and listen for change.",
+   "Each visible chapter tab is a native button.",
+   "Press the same tab or Escape to close; the last chapter is remembered.",
+   "The reveal finishes before the note is presented. Reduced motion jumps to the shown leaf."
+  ]
+ },
+ {
+  "id": "archivists-index",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Archivist’s Index",
+  "tag": "fellowship-archivists-index",
+  "sub": "Find a field note and guide the brass reading frame.",
+  "html": "<fellowship-archivists-index name=\"archivists-index\"></fellowship-archivists-index>",
+  "hint": "Type in the visible search slot, then click a matching slip. Down enters the list.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.72,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-archivists-index></fellowship-archivists-index>. Read el.value and listen for change; filtering does not select a note.",
+   "The native search slot filters five local fictional notes without a network request.",
+   "Use Down, Up and Escape to navigate entries. Enter selects a single search match.",
+   "A name attribute enables form submission."
+  ]
+ },
+ {
+  "id": "market-balance",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Market Balance",
+  "tag": "fellowship-market-balance",
+  "sub": "Calibrate a two-pan allocation by dragging the bronze thumb.",
+  "html": "<fellowship-market-balance name=\"market-balance\" sound></fellowship-market-balance>",
+  "hint": "Drag the visible brass thumb or tap its rail. The arrow keys also work.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.512,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-market-balance></fellowship-market-balance>. Read el.value or handle change with detail.left and detail.right.",
+   "Touch and drag the visible native range. The two amounts always total 100.",
+   "Cancel a drag with Escape or move away before release. Form submission stores the committed left value.",
+   "A sound attribute optionally plays a brief stop cue."
+  ]
+ },
+ {
+  "id": "courier-inlay",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Courier’s Inlay",
+  "tag": "fellowship-courier-inlay",
+  "sub": "Press a copper pad to copy the route text.",
+  "html": "<fellowship-courier-inlay name=\"courier-inlay\"></fellowship-courier-inlay>",
+  "hint": "Press the copper pad. If clipboard access is blocked, select and copy the text manually.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.549,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-courier-inlay copy-text=\"FEN-7K\"></fellowship-courier-inlay>. Listen for copy-success.",
+   "The content can be set through copy-text. Only a deliberate user gesture writes to the clipboard.",
+   "A denied clipboard leaves a selectable code instead of showing success.",
+   "The pad is a native button and reduced motion still shows the proper stamped state."
+  ]
+ },
+ {
+  "id": "signal-pennant",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Signal Pennant",
+  "tag": "fellowship-signal-pennant",
+  "sub": "Pull the clay bead to raise a wheat-stitched flag.",
+  "html": "<fellowship-signal-pennant name=\"signal-pennant\" sound></fellowship-signal-pennant>",
+  "hint": "Pull the marked cord down, or click the stand. Tap again to lower it.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.85,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-signal-pennant></fellowship-signal-pennant>. Read el.value and listen for one change on commit.",
+   "A short pull and Escape cancel and restore the previous state.",
+   "The cloth rises and unfolds behind the visible cord.",
+   "The switch works with touch, Space, Enter and reduced motion."
+  ]
+ },
+ {
+  "id": "sundial-register",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Sundial Register",
+  "tag": "fellowship-sundial-register",
+  "sub": "Set a daypart on a sandstone dial.",
+  "html": "<fellowship-sundial-register name=\"sundial-register\" sound></fellowship-sundial-register>",
+  "hint": "Tap a visible stone daypart or use the radio arrow keys.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.572,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-sundial-register></fellowship-sundial-register>. Read el.value and listen for change.",
+   "Each stop is a form-associated native radio target; no hidden controls.",
+   "Shadow position and temperature change with the daypart.",
+   "Reduced motion shows the correct state immediately."
+  ]
+ },
+ {
+  "id": "kiln-watch",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Kiln Watch",
+  "tag": "fellowship-kiln-watch",
+  "sub": "Read kiln progress in the heat spreading up the vents.",
+  "html": "<fellowship-kiln-watch name=\"kiln-watch\" value=\"24\" demo></fellowship-kiln-watch>",
+  "hint": "Slide the visible sill control to preview kiln progress.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.643,
+  "width": 640,
+  "mb": "0.3",
+  "wire": [
+   "Use <fellowship-kiln-watch></fellowship-kiln-watch>. Set el.value from your program; add demo for a manual preview range.",
+   "Production value is supplied by an application, not a fake timer.",
+   "The optional demo sill slider is tactile and keyboard accessible.",
+   "Reduced motion switches heat conditions without interpolation."
+  ]
+ },
+ {
+  "id": "quillline",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Quillline",
+  "tag": "fellowship-quillline",
+  "sub": "Put a short field note on real ruled paper.",
+  "html": "<fellowship-quillline name=\"quillline\"></fellowship-quillline>",
+  "hint": "Tap the paper and write a note.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.7622222222222222,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-quillline></fellowship-quillline>. Read el.value and listen for change.",
+   "Use name to submit text in a form; maxlength controls the count.",
+   "Reduced motion preserves the same usable control."
+  ]
+ },
+ {
+  "id": "tally-stones",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Tally Stones",
+  "tag": "fellowship-tally-stones",
+  "sub": "Count from zero to five with a brass rail and stone counters.",
+  "html": "<fellowship-tally-stones name=\"tally-stones\" sound></fellowship-tally-stones>",
+  "hint": "Tap the visible + and − buttons, or use Tab and Enter.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.4157303370786517,
+  "width": 640,
+  "mb": "0.2",
+  "wire": [
+   "Use <fellowship-tally-stones></fellowship-tally-stones>. Read el.value and listen for change.",
+   "Use name to submit the current tally.",
+   "Reduced motion preserves the same usable control."
+  ]
+ },
+ {
+  "id": "glasswright-mosaic",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Glasswright Mosaic",
+  "tag": "fellowship-glasswright-mosaic",
+  "sub": "Choose a color through four pieces of cut glass.",
+  "html": "<fellowship-glasswright-mosaic name=\"glasswright-mosaic\"></fellowship-glasswright-mosaic>",
+  "hint": "Tap a colored pane, or use the radio arrow keys.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.5952380952380952,
+  "width": 640,
+  "mb": "0.4",
+  "wire": [
+   "Use <fellowship-glasswright-mosaic></fellowship-glasswright-mosaic>. Read el.value and listen for change.",
+   "Read token for the hex color; listen for change on deliberate selection.",
+   "Reduced motion preserves the same usable control."
+  ]
+ }
+];
