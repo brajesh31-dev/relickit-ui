@@ -1,6 +1,6 @@
 # RelicKit UI
 
-Thirty-nine ordinary UI controls, each built as a prop from a fantasy film. The notifications switch is a brass bell with a felt damper. The volume slider is a sluice gate. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one lays down an offering and says a line. Under every prop is a real control, so they work with a keyboard.
+Forty-two ordinary UI controls, each built as a prop from a fantasy film. The notifications switch is a brass bell with a felt damper. The volume slider is a sluice gate. Hold to confirm drops a gold band into a pit of fire. The nine-step stepper is nine people around a table, and each one lays down an offering and says a line. Under every prop is a real control, so they work with a keyboard.
 
 Each one is a single file that defines a custom element, with its artwork and sound inside it, so there is nothing else to fetch. No dependencies, no build step for you. The code is MIT licensed. See [sound credits](SOUND-CREDITS.md) for the embedded audio.
 
@@ -10,11 +10,11 @@ By [Brajesh Kumar](https://github.com/brajesh31-dev) · [@brajesh31-dev on GitHu
 
 This is an unofficial study inspired by fantasy films. It is not affiliated with or endorsed by any film, studio, author or estate.
 
-## The thirty-nine
+## The forty-two
 
 ### Scenes
 
-Five original set pieces and twelve new, separately modeled instruments.
+Five original set pieces and fifteen new, separately modeled instruments.
 
 | | element | what it is |
 |---|---|---|
@@ -35,6 +35,9 @@ Five original set pieces and twelve new, separately modeled instruments.
 | [Signal Pennant](signal-pennant/) | `<fellowship-signal-pennant>` | Pull the cord to raise or lower a stitched flag. |
 | [Sundial Register](sundial-register/) | `<fellowship-sundial-register>` | Pick a stone stop and watch a brass gnomon shadow mark the daypart. |
 | [Kiln Watch](kiln-watch/) | `<fellowship-kiln-watch>` | Read a program’s progress through the heat traveling up a pottery kiln. |
+| [Quillline](quillline/) | `<fellowship-quillline>` | Put a short field note on real ruled paper. |
+| [Tally Stones](tally-stones/) | `<fellowship-tally-stones>` | Count from zero to five with a brass rail and stone counters. |
+| [Glasswright Mosaic](glasswright-mosaic/) | `<fellowship-glasswright-mosaic>` | Choose a color through four pieces of cut glass. |
 
 The [survey-room prototypes](making-of/) use original Blender geometry and local synthesized contact cues. Their media do not contain the original gallery’s sound clips.
 
@@ -91,7 +94,7 @@ python3 -m http.server 8000     # from this folder
 # open http://localhost:8000/
 ```
 
-That opens the gallery with all thirty-nine live. Each folder also has its own demo page. Turn the sound on.
+That opens the gallery with all forty-two live. Each folder also has its own demo page. Turn the sound on.
 
 ## Use one
 
@@ -148,7 +151,7 @@ Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/
 ## Working on this repo
 
 - `src/` is the source, one folder per kit: `hardware` (the mechanisms), `wonders` (the encounters), `oaths` (the Council), `eye`, `ring` and `doors` (the Moon Gate and the Round Door). `art/`, `sound/` and `fonts/` hold what gets stamped in. `node tools/build.mjs` writes every control file and the skill's copy of the core. `node tools/build.mjs --check` exits 1 if any file is out of date.
-- `tools/spec.mjs` says what each control is. `node tools/docs.mjs` writes the original folders’ `README.md` and `index.html`, `gallery/items.js`, `registry.json` and `llms.txt` from it. The twelve custom prototype pages maintain their own guides and bundle commands.
+- `tools/spec.mjs` says what each control is. `node tools/docs.mjs` writes the original folders’ `README.md` and `index.html`, `gallery/items.js`, `registry.json` and `llms.txt` from it. The fifteen custom prototype pages maintain their own guides and bundle commands.
 - `node tools/test.mjs http://localhost:8000/` drives every control with real touch and key events at phone width, checks values, events, form data, reset, sideways scroll and reduced motion, and exits 1 on a failure. It needs Chrome or Chromium (`CHROME=...` if it is somewhere unusual).
 - `node tools/shot.mjs URL OUT` saves a full-page screenshot.
 
