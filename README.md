@@ -83,6 +83,12 @@ Props you could pick up, on a near-black page (`#0f1113`) with no cards or frame
 
 The pictures are made two ways. The mechanisms are 3D models, built and rendered in Blender one part at a time, then lit again in the browser from a map of each part's surface. The encounters are generated paintings that were taken apart by editing, given a height map by a depth model, and lit as a shallow relief. Code draws only what cannot be a picture: fire, spray, ripples and sparks. [making-of/](making-of/) has the whole route.
 
+## Downloads and npm
+
+The [v1.0.0 GitHub release](https://github.com/brajesh31-dev/relickit-ui/releases/tag/v1.0.0) contains all 42 controls, a source ZIP, and individual package tarballs. The downloadable edition keeps the artwork and interactions, with replacement audio. The [live gallery](https://brajesh31-dev.github.io/relickit-ui/gallery/) keeps its original soundtrack.
+
+See the [download and install guide](docs/DOWNLOADS.md) for single-component and umbrella installs, pinned CDN files, offline previews, and checksums.
+
 ## Try them
 
 Live: https://brajesh31-dev.github.io/relickit-ui/
