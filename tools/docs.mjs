@@ -16,7 +16,7 @@ const put = (rel, next) => {
 const mb = (id) => (statSync(join(root, id, id + '.js')).size / 1048576).toFixed(1);
 const table = (head, rows) => `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` + rows.map((r) => `| ${r.join(' | ')} |`).join('\n');
 const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight'.split(' ');
-const COUNT = WORDS[SPEC.length], Count = COUNT[0].toUpperCase() + COUNT.slice(1);
+const COUNT = WORDS[SPEC.length] || String(SPEC.length), Count = COUNT[0].toUpperCase() + COUNT.slice(1);
 const plain = (s) => s.replace(/\*\*/g, '').replace(/`/g, '');
 const width = (c) => c.width || KITS[c.kit].width, shape = (c) => c.shape || KITS[c.kit].shape;
 const prop = (c) => c.prop || 'value';
@@ -37,7 +37,10 @@ const limits = (c) => [...c.limits, ...(KITS[c.kit].limits || []), ...COMMON_LIM
 
 const EVENTS = ['input', 'change', 'refresh', 'send', 'archive', 'restore', 'block', 'allow', 'rally', 'stand-down', 'confirm', 'reset-ring', 'ended', 'elapsed', 'separate', 'merge', 'close', 'open', 'recall', 'request-help', 'clear-queue'];
 
-for (const c of SPEC) {
+// The original pages stay intact. Bespoke new standalones own their demo and guide.
+const legacy = SPEC.filter((c) => !c.standalone);
+for (const c of legacy) {
+  const COUNT = WORDS[legacy.length] || String(legacy.length);
   // ---- the folder's README
   put(`${c.id}/README.md`, `# ${c.name}
 
@@ -131,8 +134,8 @@ put('gallery/items.js', `// Written by tools/docs.mjs from tools/spec.mjs. Edit 
 const REPO = ${JSON.stringify(REPO)};
 const GROUPS = ${JSON.stringify(Object.entries(KITS).map(([kit, k]) => ({ kit, title: k.title, line: k.line })).filter((g) => SPEC.some((c) => c.kit === g.kit)), null, 1)};
 const ITEMS = ${JSON.stringify(SPEC.map((c) => ({
-    id: c.id, kit: c.kit, name: c.name, tag: c.tag, sub: c.sub, html: `<${c.tag} name="${c.id}"${c.demoAttrs || ''}></${c.tag}>`, hint: c.hint, prop: prop(c),
-    words: c.kit === 'mechanism' ? 'status' : c.id === 'eye' ? 'label' : c.id === 'council' ? 'line' : c.kit === 'scene' ? 'aria' : '', buttons: c.buttons || [],
+    id: c.id, kit: c.kit, ...(c.standalone ? { standalone: true } : {}), name: c.name, tag: c.tag, sub: c.sub, html: `<${c.tag} name="${c.id}"${c.demoAttrs || ''}></${c.tag}>`, hint: c.hint, prop: prop(c),
+    words: c.words ?? (c.kit === 'mechanism' ? 'status' : c.id === 'eye' ? 'label' : c.id === 'council' ? 'line' : c.kit === 'scene' ? 'aria' : ''), buttons: c.buttons || [],
     shape: shape(c), width: width(c), mb: mb(c.id), wire: [docsLine(c).replace(/^then use /, 'Use '), ...notes(c).slice(0, c.kit === 'scene' ? 3 : 2).map(plain)],
   })), null, 1)};
 `);
