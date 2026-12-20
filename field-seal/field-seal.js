@@ -8,17 +8,21 @@ const cl=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
 const root=document.createElement('template');
 root.innerHTML=`
 <style>
-:host{display:block;color:#e7cda2;max-width:660px;margin:auto;font:inherit}
+:host{display:block;color:#e7cda2;width:100%;max-width:660px;margin:auto;font:inherit}
 :host([hidden]){display:none}
 .frame{position:relative;isolation:isolate;aspect-ratio:900/760;user-select:none;-webkit-user-select:none}
 img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;object-fit:contain;-webkit-user-drag:none}
 .press{filter:drop-shadow(0 13px 13px #000b)}
 .ram,.lever{will-change:transform}
 .lever{transform-origin:var(--origin-x) var(--origin-y)}
-.act{position:absolute;width:23%;height:17%;border:0;padding:0;background:transparent;cursor:grab;touch-action:none}
+.act{position:absolute;left:17%;top:18%;width:69%;height:65%;z-index:2;border:0;padding:0;background:transparent;cursor:grab;touch-action:none}
 .act:active{cursor:grabbing}
+.act::after{content:'Pull here';position:absolute;left:var(--grip-x);top:var(--grip-y);transform:translate(15%,-34%);color:#ffe7b5;background:#291d14eb;border:1px solid #c6a365;padding:.26em .50em;font:italic clamp(.76rem,1.8vw,.98rem)/1.13 Georgia,serif;white-space:nowrap;box-shadow:1px 2px 5px #0009;border-radius:2px;pointer-events:none}
+.act:hover::after,.act:focus-visible::after{color:#fff1cf;background:#624327}
+.act[aria-pressed=true]::after{display:none}
+@media(max-width:430px){.act::after{transform:translate(-7%,-92%)}}
 .act:focus-visible,.lift:focus-visible{outline:1px solid #ecd392;outline-offset:3px;border-radius:12px}
-.lift{position:absolute;right:13%;bottom:14%;padding:.4em .7em;color:#edd4a7;background:#201911ef;border:1px solid #917148;border-radius:2px;font:italic clamp(.78rem,2vw,.91rem) Georgia,serif;cursor:pointer}
+.lift{position:absolute;z-index:3;right:13%;bottom:14%;padding:.4em .7em;color:#edd4a7;background:#201911ef;border:1px solid #917148;border-radius:2px;font:italic clamp(.78rem,2vw,.91rem) Georgia,serif;cursor:pointer}
 .lift[hidden]{display:none}
 .rim{position:absolute;pointer-events:none;inset:0;mix-blend-mode:screen}
 .read{display:block;margin:-.9rem 0 0;text-align:center;text-transform:uppercase;font:clamp(1.04rem,3vw,1.48rem) Georgia,serif;letter-spacing:.11em}
@@ -36,7 +40,7 @@ img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;object-
  <button class="lift" type="button" hidden>Lift paper to remove seal</button>
 </div>
 <output class="read" aria-live="polite"></output>
-<i class="hint">Pull the handle down, or press it once.</i>`;
+<i class="hint">Click the press, or drag its handle down.</i>`;
 class FieldSeal extends HTMLElement{
  static formAssociated=true;
  static get observedAttributes(){return ['value','disabled'];}
@@ -49,7 +53,8 @@ class FieldSeal extends HTMLElement{
   if(!A)throw Error('Build Field Seal before using it.');
   for(const key of ['press','wax','mark','ram','lever'])this.ui[key].src=A[key];
   const g=A.positions.grip,p=A.positions.leverPivot;
-  this.ui.act.style.left=(g[0]*100-11.5)+'%';this.ui.act.style.top=(g[1]*100-8.5)+'%';
+  this.ui.act.style.setProperty('--grip-x',(g[0]*100-17)/.69+'%');
+  this.ui.act.style.setProperty('--grip-y',(g[1]*100-18)/.65+'%');
   this.ui.frame.style.setProperty('--origin-x',p[0]*100+'%');this.ui.frame.style.setProperty('--origin-y',p[1]*100+'%');
   this.ready=Promise.all(['press','wax','mark','ram','lever'].map(key=>this.ui[key].decode()));
   const act=this.ui.act;
