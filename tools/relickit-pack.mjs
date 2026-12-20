@@ -61,7 +61,8 @@ assert.equal(raw.size,54);assert.equal(allowedAudio.size,54);assert.ok([...allow
 const credits=join(source,'SOUND-CREDITS.md');
 mkdirSync(join(source,'r'),{recursive:true});
 const safeManifest=JSON.parse(readFileSync(join(source,'registry.json')));
-safeManifest.homepage=base+'gallery/';
+const live='https://brajesh31-dev.github.io/relickit-ui/';
+safeManifest.homepage=live;
 const items=new Map(safeManifest.items.map(i=>[i.name,i]));
 let priorAudio=0,ported=0;
 const scope='@'+owner, pkg=id=>scope+'/relickit-'+id;
@@ -92,7 +93,7 @@ for(const id of ids){
  json(join(source,'r',id+'.json'),{...item,$schema:'https://ui.shadcn.com/schema/registry-item.json',files:[{...item.files[0],content}]});
  const dir=join(work,id);mkdirSync(dir,{recursive:true});
  for(const x of [id+'.js','README.md'])copy(join(source,id,x),join(dir,x));
- patch(join(dir,'README.md'),s=>'Standalone preview: '+base+id+'/index.html\n\n'+s.replaceAll('https://brajesh31-dev.github.io/relickit-ui/',base));
+ patch(join(dir,'README.md'),s=>'Live standalone preview (original soundtrack): '+live+id+'/\n\nFor the replacement-audio preview, use the component page inside the release source ZIP.\n\n'+s.replaceAll(live,base));
  arr.push(pack(dir,{name:pkg(id),description:item.title,main:'./'+id+'.js',files:[id+'.js','notices','KENNEY-CC0.txt','FLITE-LICENSE.txt','SOUND-CREDITS.md'],exports:{'.':'./'+id+'.js',['./'+id+'.js']:'./'+id+'.js'}}));
 }
 assert.equal(ported,27);assert.ok(priorAudio>50);
@@ -100,7 +101,7 @@ json(join(source,'registry.json'),safeManifest);
 const bundle=join(work,name);mkdirSync(bundle,{recursive:true});
 const umbrella=scope+'/'+name, imports=ids.map(id=>`import "${pkg(id)}";`).join('\n')+'\n';
 put(join(bundle,'index.mjs'),imports);
-put(join(bundle,'README.md'),`# RelicKit UI ${version}\n\nInstall all 42 controls: \`npm i ${umbrella}\`. Your bundler loads them with \`import "${umbrella}"\`.\n\nUse a single standalone component with \`npm i ${pkg('wayfinder')}\`, then import the same name. [Pinned offline-capable gallery](${base}gallery/index.html). [Pinned registry](${base}registry.json).\n\nSee SOUND-CREDITS.md for the downloadable edition.\n`);
+put(join(bundle,'README.md'),`# RelicKit UI ${version}\n\nInstall all 42 controls: \`npm i ${umbrella}\`. Your bundler loads them with \`import "${umbrella}"\`.\n\nUse a single standalone component with \`npm i ${pkg('wayfinder')}\`, then import the same name. [Live gallery](${live}gallery/) uses the original soundtrack. Open the source ZIP from the [release](${registryUrl}/releases/tag/${tag}) for an offline preview of the replacement audio. [Pinned registry](${base}registry.json).\n\nSee SOUND-CREDITS.md for the downloadable edition.\n`);
 arr.push(pack(bundle,{name:umbrella,description:'All 42 interactive RelicKit UI controls',type:'module',main:'./index.mjs',exports:'./index.mjs',files:['index.mjs','notices','KENNEY-CC0.txt','FLITE-LICENSE.txt','SOUND-CREDITS.md'],dependencies:Object.fromEntries(ids.map(id=>[pkg(id),version]))}));
 assert.equal(arr.length,43);
 assert.ok(arr.reduce((s,p)=>s+p.size,0)<48*1024*1024,'stage exceeds existing verified batch cap');
