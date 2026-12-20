@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+const read=p=>readFile(new URL(p,import.meta.url));
+const [runtime,positions,...parts]=await Promise.all(['runtime.js','positions.json','stand.webp','cloth.webp','bead.webp'].map(read));
+const uri=b=>{assert.equal(b.toString('ascii',8,12),'WEBP');return 'data:image/webp;base64,'+b.toString('base64');};
+const original=runtime.toString('utf8');
+const compiled=original.replace('/* PENNANT_MEDIA */null',JSON.stringify({positions:JSON.parse(positions),stand:uri(parts[0]),flag:uri(parts[1]),bead:uri(parts[2])}));
+assert.notEqual(original,compiled);
+const dest=new URL('../../signal-pennant/signal-pennant.js',import.meta.url);
+if(process.argv.includes('--check'))assert.equal(await readFile(dest,'utf8'),compiled);else await writeFile(dest,compiled);
