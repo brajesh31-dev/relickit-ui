@@ -33,3 +33,5 @@ Public npm is a separate registry. A staged version is not installable there unt
 - [Interaction choreography](CHOREOGRAPHY.md)
 
 For an offline preview, extract the release's source ZIP and serve its top level with a static HTTP server. Open `gallery/` for the controls, or the component's directory for its standalone demo. The 42 component scripts do not fetch their artwork or audio at runtime. Enable sound only if you want it; the mute switch and reduced-motion behavior still apply.
+
+If the main jsDelivr hostname returns a repository-size error, use its pinned mirror. These two files were verified byte-for-byte through it: [Furnace](https://gcore.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/furnace/furnace.js) and [Quillline](https://gcore.jsdelivr.net/gh/brajesh31-dev/relickit-ui@v1.0.0/quillline/quillline.js). The source ZIP remains the offline fallback.
