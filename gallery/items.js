@@ -809,5 +809,71 @@ const ITEMS = [
    "A denied clipboard leaves a selectable code instead of showing success.",
    "The pad is a native button and reduced motion still shows the proper stamped state."
   ]
+ },
+ {
+  "id": "signal-pennant",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Signal Pennant",
+  "tag": "fellowship-signal-pennant",
+  "sub": "Pull the clay bead to raise a wheat-stitched flag.",
+  "html": "<fellowship-signal-pennant name=\"signal-pennant\" sound></fellowship-signal-pennant>",
+  "hint": "Pull the marked cord down, or click the stand. Tap again to lower it.",
+  "prop": "value",
+  "words": "status",
+  "buttons": [],
+  "shape": 0.85,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-signal-pennant></fellowship-signal-pennant>. Read el.value and listen for one change on commit.",
+   "A short pull and Escape cancel and restore the previous state.",
+   "The cloth rises and unfolds behind the visible cord.",
+   "The switch works with touch, Space, Enter and reduced motion."
+  ]
+ },
+ {
+  "id": "sundial-register",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Sundial Register",
+  "tag": "fellowship-sundial-register",
+  "sub": "Set a daypart on a sandstone dial.",
+  "html": "<fellowship-sundial-register name=\"sundial-register\" sound></fellowship-sundial-register>",
+  "hint": "Tap a visible stone daypart or use the radio arrow keys.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.572,
+  "width": 640,
+  "mb": "0.1",
+  "wire": [
+   "Use <fellowship-sundial-register></fellowship-sundial-register>. Read el.value and listen for change.",
+   "Each stop is a form-associated native radio target; no hidden controls.",
+   "Shadow position and temperature change with the daypart.",
+   "Reduced motion shows the correct state immediately."
+  ]
+ },
+ {
+  "id": "kiln-watch",
+  "kit": "scene",
+  "standalone": true,
+  "name": "Kiln Watch",
+  "tag": "fellowship-kiln-watch",
+  "sub": "Read kiln progress in the heat spreading up the vents.",
+  "html": "<fellowship-kiln-watch name=\"kiln-watch\" value=\"24\" demo></fellowship-kiln-watch>",
+  "hint": "Slide the visible sill control to preview kiln progress.",
+  "prop": "value",
+  "words": "",
+  "buttons": [],
+  "shape": 0.643,
+  "width": 640,
+  "mb": "0.3",
+  "wire": [
+   "Use <fellowship-kiln-watch></fellowship-kiln-watch>. Set el.value from your program; add demo for a manual preview range.",
+   "Production value is supplied by an application, not a fake timer.",
+   "The optional demo sill slider is tactile and keyboard accessible.",
+   "Reduced motion switches heat conditions without interpolation."
+  ]
  }
 ];
