@@ -25,8 +25,8 @@ jobs:
         run: |
           node tools/build.mjs --check
           node tools/docs.mjs --check
-          for name in wayfinder field-seal travel-loom lamplighter-collar portage-pins scribes-folio archivists-index market-balance courier-inlay; do node "making-of/$name/bundle.mjs" --check; done
-          git diff --exit-code -- wayfinder field-seal travel-loom lamplighter-collar portage-pins scribes-folio archivists-index market-balance courier-inlay
+          for name in wayfinder field-seal travel-loom lamplighter-collar portage-pins scribes-folio archivists-index market-balance courier-inlay signal-pennant sundial-register kiln-watch; do node "making-of/$name/bundle.mjs" --check; done
+          git diff --exit-code -- wayfinder field-seal travel-loom lamplighter-collar portage-pins scribes-folio archivists-index market-balance courier-inlay signal-pennant sundial-register kiln-watch
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
       - run: npx --no-install playwright-core install --with-deps chromium
       - name: Check tactile gestures, commit, reverse, touch and reduced motion
@@ -44,6 +44,10 @@ jobs:
           node making-of/market-balance/test.mjs
           node making-of/courier-inlay/test.mjs
           node tools/test-survey-gallery-third.mjs
+          node tools/test-signal-pennant.mjs
+          node making-of/sundial-register/test.mjs
+          node making-of/kiln-watch/test.mjs
+          node tools/test-survey-gallery-fourth.mjs
       - uses: actions/upload-artifact@v7
         with:
           name: relickit-survey-room-review
