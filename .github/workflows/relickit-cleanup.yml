@@ -1,0 +1,65 @@
+name: Remove verified merged RelicKit working branches
+on:
+  push:
+    branches: [main]
+    paths: ['.github/relickit-merged-branches.json']
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: relickit-merged-branches
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.repository == 'brajesh31-dev/relickit-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Validate exact branch work, then remove only those branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          r="$GITHUB_REPOSITORY"
+          q=".github/relickit-merged-branches.json"
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = "$q"
+          test "$(gh api "repos/$r" --jq '.default_branch')" = main
+          test "$(gh api "repos/$r/git/ref/heads/main" --jq '.object.sha')" = "$GITHUB_SHA"
+          gh api "repos/$r/releases/tags/v1.0.0" --jq '.draft==false and (.assets|length)==46' | grep -qx true
+          jq -e 'length>0 and all(.[]; (.branch|test("^[a-z][a-z0-9-]+$") and .!="main") and (.sha|test("^[0-9a-f]{40}$")) and (.pr|type=="number") and ((.replacement//0)|type=="number"))' "$q"
+          test "$(jq -r '.[].branch' "$q" | sort -u | wc -l)" -eq "$(jq length "$q")"
+          files() {
+            gh api --paginate "repos/$r/pulls/$1/files?per_page=100" --jq '.[]|[.filename,.sha,.status]|@tsv' | LC_ALL=C sort
+          }
+          verify() {
+            local branch="$1" sha="$2" pr="$3" replacement="$4" data merge
+            data="$(gh api "repos/$r/branches/$branch")"
+            jq -e --arg sha "$sha" '.protected==false and .commit.sha==$sha' <<< "$data" >/dev/null
+            data="$(gh api "repos/$r/pulls/$pr")"
+            jq -e --arg repo "$r" --arg b "$branch" --arg sha "$sha" '.head.sha==$sha and .head.ref==$b and .head.repo.full_name==$repo and .base.ref=="main" and .state=="closed"' <<< "$data" >/dev/null
+            if [[ "$replacement" = 0 ]]; then
+              jq -e '.merged==true' <<< "$data" >/dev/null
+            else
+              test "$pr:$replacement" = "4:5"
+              jq -e '.merged==false' <<< "$data" >/dev/null
+              diff -u <(files "$pr") <(files "$replacement")
+              data="$(gh api "repos/$r/pulls/$replacement")"
+              jq -e --arg repo "$r" '.merged==true and .head.repo.full_name==$repo and .base.ref=="main"' <<< "$data" >/dev/null
+            fi
+            merge="$(jq -er '.merge_commit_sha' <<< "$data")"
+            [[ "$merge" =~ ^[0-9a-f]{40}$ ]]
+            gh api "repos/$r/compare/$merge...main" --jq '.status' | grep -Ex 'ahead|identical' >/dev/null
+            test "$(gh api -X GET "repos/$r/pulls" -f state=open -f head="brajesh31-dev:$branch" --jq 'length')" = 0
+            test "$(gh api -X GET "repos/$r/pulls" -f state=open -f base="$branch" --jq 'length')" = 0
+          }
+          while IFS=$'\t' read -r b s p a; do verify "$b" "$s" "$p" "$a"; done < <(jq -r '.[]|[.branch,.sha,.pr,(.replacement//0)]|@tsv' "$q")
+          while IFS=$'\t' read -r b s p; do
+            test "$(gh api "repos/$r/branches/$b" --jq '.commit.sha')" = "$s"
+            gh api -X DELETE "repos/$r/git/refs/heads/$b"
+            printf 'Removed verified branch %s (PR #%s)\n' "$b" "$p"
+          done < <(jq -r '.[]|[.branch,.sha,.pr]|@tsv' "$q")
+          gh api --paginate "repos/$r/branches?per_page=100" --jq '.[].name'
